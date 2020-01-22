@@ -40,3 +40,46 @@ for (int i = 0; i < n; i++) {  // Slow machine: 2 sec
 
 ---
 
+## Big O Notation
+
+Big O notation describes the **upper bound** of time/space complexity.
+
+### Notation
+- $O(1)$ - Constant time
+- $O(\log n)$ - Logarithmic time
+- $O(n)$ - Linear time
+- $O(n \log n)$ - Linearithmic time
+- $O(n^2)$ - Quadratic time
+- $O(n^3)$ - Cubic time
+- $O(2^n)$ - Exponential time
+- $O(n!)$ - Factorial time
+
+---
+
+## Three Golden Rules
+
+### Rule 1: Always Consider Worst Case Scenario
+
+**Focus on the extreme scenario where code takes maximum time**
+
+```cpp
+// Example: Linear Search
+int find(int arr[], int n, int target) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == target) {
+            return i;  // Found!
+        }
+    }
+    return -1;  // Not found
+}
+```
+
+**Analysis:**
+- Best case: Element at index 0 → $O(1)$
+- Average case: Element in middle → $O(n/2)$ → $O(n)$
+- **Worst case: Element at end or not present → $O(n)$ ← We use this!**
+
+**Why worst case?** Interviewers want to know the maximum time your code might take in production.
+
+---
+
