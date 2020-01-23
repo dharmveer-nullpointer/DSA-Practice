@@ -83,3 +83,39 @@ int find(int arr[], int n, int target) {
 
 ---
 
+### Rule 2: Avoid/Ignore Constants
+
+**Constants become insignificant as $n$ grows very large**
+
+```cpp
+// Example 1
+for (int i = 0; i < n; i++) {      // n operations
+    cout << arr[i];
+}
+for (int i = 0; i < n; i++) {      // n operations
+    cout << arr[i] * 2;
+}
+for (int i = 0; i < n; i++) {      // n operations
+    cout << arr[i] + 5;
+}
+```
+
+**Analysis:** Total operations = $3n$  
+**Simplified:** $O(3n)$ → **$O(n)$** (drop constant 3)
+
+```cpp
+// Example 2
+for (int i = 0; i < n; i++) {      // n operations
+    // some work
+}
+int x = 10;                         // 1 operation
+int y = 20;                         // 1 operation
+```
+
+**Analysis:** Total = $n + 2$  
+**Simplified:** $O(n + 2)$ → **$O(n)$** (drop constant +2)
+
+**Why?** When $n = 1,000,000$, the difference between $3n$ and $n$ is negligible compared to the overall magnitude.
+
+---
+
