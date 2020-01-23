@@ -119,3 +119,31 @@ int y = 20;                         // 1 operation
 
 ---
 
+### Rule 3: Avoid/Ignore Lower Values
+
+**Keep only the dominant (highest degree) term**
+
+```cpp
+// Example: Nested loops with extra operations
+for (int i = 0; i < n; i++) {           // n times
+    for (int j = 0; j < n; j++) {       // n times
+        cout << i * j;                   // Total: n²
+    }
+}
+for (int i = 0; i < n; i++) {           // n times
+    cout << i;
+}
+int result = arr[0] + arr[1];           // Constant
+```
+
+**Analysis:** Total = $n^2 + n + 1$  
+**Simplified:** $O(n^2 + n + 1)$ → **$O(n^2)$**
+
+**Why?** As $n$ grows:
+- When $n = 1000$: $n^2 = 1,000,000$ vs $n = 1,000$ (insignificant)
+- $n^2$ dominates, so we ignore $n$ and constants
+
+**General Rule:** $O(n^3 + n^2 + n + \log n + 5)$ → **$O(n^3)$**
+
+---
+
