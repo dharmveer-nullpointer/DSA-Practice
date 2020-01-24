@@ -147,3 +147,36 @@ int result = arr[0] + arr[1];           // Constant
 
 ---
 
+## Types of Analysis
+
+### 1. Best Case (Omega - $\Omega$)
+**Minimum time required** - When everything goes perfectly
+
+```cpp
+int search(int arr[], int n, int target) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == target) return i;
+    }
+    return -1;
+}
+// Best case: Element at index 0 → Ω(1)
+```
+
+---
+
+### 2. Average Case (Theta - $\Theta$)
+**Expected/median time complexity** - Realistic scenario
+
+```cpp
+// Average case: Element somewhere in middle → Θ(n)
+```
+
+---
+
+### 3. Worst Case (Big O - $O$) ⭐ **Most Important**
+**Maximum time required (Upper Bound)** - What interviewers care about
+
+```cpp
+// Worst case: Element at end or not found → O(n)
+```
+
