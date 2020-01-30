@@ -180,3 +180,45 @@ int search(int arr[], int n, int target) {
 // Worst case: Element at end or not found → O(n)
 ```
 
+### Visual Representation
+```
+Time
+  ↑
+  |     Worst Case O(n)
+  |    /
+  |   /
+  |  /  Average Case Θ(n/2) ≈ Θ(n)
+  | /
+  |/___Best Case Ω(1)
+  |________________→ Input Size (n)
+```
+
+**Interview Focus:** Always discuss **worst case** unless specifically asked otherwise.
+
+---
+
+## Common Time Complexities
+
+### Complexity Hierarchy (Fastest to Slowest)
+```
+O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!)
+```
+
+### Visual Growth Chart
+```
+Operations
+    ↑
+10⁶ |                                              * O(2ⁿ) - Exponential
+    |                                         *
+10⁵ |                                    * O(n³) - Cubic
+    |                               *
+10⁴ |                          * O(n²) - Quadratic
+    |                     *
+10³ |                * O(n log n) - Linearithmic
+    |           * O(n) - Linear
+10² |      * O(log n) - Logarithmic
+    | * O(1) - Constant
+    |_____________________________________________→ Input Size (n)
+      10   100   1K   10K  100K  1M
+```
+
