@@ -222,3 +222,231 @@ Operations
       10   100   1K   10K  100K  1M
 ```
 
+### Examples by Complexity
+
+#### $O(1)$ - Constant
+```cpp
+int getFirst(int arr[]) {
+    return arr[0];  // Always 1 operation
+}
+```
+
+#### $O(\log n)$ - Logarithmic
+```cpp
+// Binary Search
+int binarySearch(int arr[], int n, int target) {
+    int left = 0, right = n - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == target) return mid;
+        else if (arr[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+// Halves search space each iteration
+```
+
+#### $O(n)$ - Linear
+```cpp
+int findMax(int arr[], int n) {
+    int maxVal = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > maxVal) maxVal = arr[i];
+    }
+    return maxVal;
+}
+```
+
+#### $O(n \log n)$ - Linearithmic
+```cpp
+// Merge Sort, Quick Sort (average case)
+void mergeSort(int arr[], int n) {
+    // Divides array log n times
+    // Each level does n work
+}
+```
+
+#### $O(n^2)$ - Quadratic
+```cpp
+// Bubble Sort, Selection Sort
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+}
+```
+
+#### $O(2^n)$ - Exponential
+```cpp
+// Fibonacci (naive recursive)
+int fib(int n) {
+    if (n <= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+```
+
+#### $O(n!)$ - Factorial
+```cpp
+// Generate all permutations
+void permute(string s, int l, int r) {
+    if (l == r) cout << s << endl;
+    else {
+        for (int i = l; i <= r; i++) {
+            swap(s[l], s[i]);
+            permute(s, l + 1, r);
+            swap(s[l], s[i]);
+        }
+    }
+}
+```
+
+---
+
+## Example Problems
+
+### Example 1: Fixed Nested Loops
+
+```cpp
+void printPairs(int n) {
+    for (int i = 0; i < n; i++) {          // Runs n times
+        for (int j = 0; j < n; j++) {      // Runs n times for each i
+            cout << i << " " << j << endl;
+        }
+    }
+}
+```
+
+**Analysis:**
+- Outer loop: $n$ iterations
+- Inner loop: $n$ iterations for each outer iteration
+- Total operations: $n \times n = n^2$
+
+**Time Complexity:** $O(n^2)$
+
+---
+
+### Example 2: Dependent Nested Loops
+
+```cpp
+void printTriangle(int n) {
+    for (int i = 0; i < n; i++) {          // Runs n times
+        for (int j = 0; j <= i; j++) {     // Runs (i+1) times
+            cout << "*";
+        }
+        cout << endl;
+    }
+}
+```
+
+**Analysis:**
+```
+When i = 0: inner loop runs 1 time
+When i = 1: inner loop runs 2 times
+When i = 2: inner loop runs 3 times
+...
+When i = n-1: inner loop runs n times
+
+Total = 1 + 2 + 3 + ... + n = n(n+1)/2 = (n² + n)/2
+```
+
+**Applying the three rules:**
+1. Worst case: All iterations complete
+2. Remove constants: $(n^2 + n)/2$ → $n^2 + n$
+3. Remove lower values: $n^2 + n$ → $n^2$
+
+**Time Complexity:** $O(n^2)$
+
+---
+
+### Example 3: Sequential Loops
+
+```cpp
+void process(int n) {
+    for (int i = 0; i < n; i++) {      // n operations
+        cout << i;
+    }
+    
+    for (int i = 0; i < n; i++) {      // n operations
+        for (int j = 0; j < n; j++) {  // n² operations
+            cout << i * j;
+        }
+    }
+}
+```
+
+**Analysis:** $n + n^2$  
+**Time Complexity:** $O(n^2)$ (ignoring lower term $n$)
+
+---
+
+### Example 4: Logarithmic Loop
+
+```cpp
+void halvingLoop(int n) {
+    for (int i = 1; i < n; i = i * 2) {  // Doubles each time
+        cout << i << " ";
+    }
+}
+// Output for n=16: 1 2 4 8
+```
+
+**Analysis:**
+```
+Iteration 1: i = 1
+Iteration 2: i = 2
+Iteration 3: i = 4
+Iteration 4: i = 8
+...
+Iteration k: i = 2^k where 2^k < n
+
+Solving: 2^k = n → k = log₂(n)
+```
+
+**Time Complexity:** $O(\log n)$
+
+---
+
+### Example 5: Triple Nested Loop
+
+```cpp
+void threeLevels(int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            for (int k = 0; k < n; k++) {
+                cout << i + j + k;
+            }
+        }
+    }
+}
+```
+
+**Analysis:** $n \times n \times n = n^3$  
+**Time Complexity:** $O(n^3)$
+
+---
+
+### Example 6: Square Root Loop
+
+```cpp
+void sqrtLoop(int n) {
+    for (int i = 1; i * i < n; i++) {
+        cout << i << " ";
+    }
+}
+```
+
+**Analysis:**
+```
+Loop continues while i² < n
+Maximum value: i = √n
+```
+
+**Time Complexity:** $O(\sqrt{n})$
+
+---
+
