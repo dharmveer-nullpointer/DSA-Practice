@@ -540,3 +540,168 @@ void createMatrix(int n) {
 
 ---
 
+### Critical Interview Tip ⚠️
+
+**NEVER modify input data unless explicitly told to do so!**
+
+```cpp
+// ❌ BAD - Modifies input
+void process(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        arr[i] = arr[i] * 2;  // Changing original data!
+    }
+}
+
+// ✅ GOOD - Preserves input
+vector<int> process(int arr[], int n) {
+    vector<int> result(n);
+    for (int i = 0; i < n; i++) {
+        result[i] = arr[i] * 2;  // Original unchanged
+    }
+    return result;
+}
+```
+
+**Why?**
+- **Software Engineering Best Practice:** Input data might be needed elsewhere
+- **Debugging:** Original data helps trace bugs
+- **Testing:** Need original values for verification
+- **Production:** Other parts of system may depend on unchanged data
+
+**Exception:** Interviewer explicitly says "you can modify the input array" or "do it in-place"
+
+---
+
+## Competitive Programming Guidelines
+
+### Server Capacity
+Most online judges (LeetCode, Codeforces, CodeChef) can execute approximately:
+
+**$10^8$ operations per second**
+
+### Time Limit Strategy
+
+For a **1-second time limit**, your algorithm should perform **≤ $10^8$ operations**
+
+#### Quick Reference Table
+
+| Input Size ($n$) | Max Acceptable Complexity | Algorithm Examples |
+|------------------|---------------------------|-------------------|
+| $n \leq 10$ | $O(n!)$, $O(n^6)$ | Permutations, brute force |
+| $n \leq 20$ | $O(2^n)$ | Subset generation, bitmask DP |
+| $n \leq 500$ | $O(n^3)$ | Floyd-Warshall, DP with 3 states |
+| $n \leq 5,000$ | $O(n^2)$ | Nested loops, simple DP |
+| $n \leq 10^6$ | $O(n \log n)$ | Sorting, binary search, heap |
+| $n \leq 10^8$ | $O(n)$ | Single pass, linear DP |
+| $n > 10^8$ | $O(\log n)$ or $O(1)$ | Binary search, math formula |
+
+### Example Decision Making
+
+**Problem:** Array of size $n = 10^5$, time limit = 1 second
+
+**Should I use $O(n^2)$ bubble sort?**
+- Operations: $(10^5)^2 = 10^{10}$
+- Limit: $10^8$
+- Decision: ❌ **NO** - Will get Time Limit Exceeded (TLE)
+
+**Should I use $O(n \log n)$ merge sort?**
+- Operations: $10^5 \times \log_2(10^5) \approx 10^5 \times 17 = 1.7 \times 10^6$
+- Limit: $10^8$
+- Decision: ✅ **YES** - Will pass comfortably
+
+---
+
+### Practical Tips
+
+1. **Quick estimation:** If $n \times$ (complexity factor) $> 10^8$, likely TLE
+2. **Constants matter in practice:** $O(n)$ with large constants might be slower than efficient $O(n \log n)$
+3. **Worst case input:** Judges use worst-case inputs, so your worst-case analysis must be solid
+4. **Memory limit:** Usually 256 MB, roughly $\approx 6.4 \times 10^7$ integers
+
+---
+
+## Quick Reference
+
+### Time Complexity Cheat Sheet
+
+| Code Pattern | Complexity | Example |
+|--------------|-----------|---------|
+| Single loop `for(i=0; i<n; i++)` | $O(n)$ | Linear search |
+| Nested loops (fixed) | $O(n^2)$ | Bubble sort |
+| Nested loops (dependent) | $O(n^2)$ | Triangle pattern |
+| Binary search | $O(\log n)$ | Search in sorted array |
+| Merge/Quick sort | $O(n \log n)$ | Efficient sorting |
+| Recursive (divide by 2) | $O(\log n)$ | Binary search tree |
+| Recursive (2 calls) | $O(2^n)$ | Fibonacci (naive) |
+| Triple nested loops | $O(n^3)$ | Matrix multiplication |
+| `while(i*=2)` or `while(i/=2)` | $O(\log n)$ | Halving/doubling |
+| `while(i*=k)` | $O(\log_k n)$ | K-ary search |
+| `while(i*i < n)` | $O(\sqrt{n})$ | Prime factorization |
+
+### Space Complexity Patterns
+
+| Scenario | Space | Example |
+|----------|-------|---------|
+| Few variables | $O(1)$ | Swap two numbers |
+| Single array/list | $O(n)$ | Linear search result |
+| 2D array | $O(n^2)$ | Matrix |
+| Recursive depth $d$ | $O(d)$ | Factorial recursion |
+| Hash map/set | $O(n)$ | Frequency counter |
+
+### The Three Rules Checklist
+
+✅ **Rule 1:** Always analyze **worst case**  
+✅ **Rule 2:** Drop all **constants** ($5n$ → $n$)  
+✅ **Rule 3:** Keep only **dominant term** ($n^2 + n$ → $n^2$)
+
+---
+
+## Practice Problems
+
+### Beginner
+1. Find time complexity of a single loop
+2. Analyze nested loops
+3. Calculate space for recursive functions
+
+### Intermediate
+4. Analyze dependent nested loops
+5. Combine time complexity of sequential code blocks
+6. Optimize $O(n^2)$ to $O(n \log n)$
+
+### Advanced
+7. Analyze recursive algorithms with multiple branches
+8. Master Theorem for recurrence relations
+9. Amortized analysis (dynamic array resizing)
+
+---
+
+## Common Mistakes to Avoid
+
+❌ Confusing time complexity with actual runtime  
+❌ Forgetting to consider worst case  
+❌ Not simplifying using the three rules  
+❌ Modifying input data without permission  
+❌ Ignoring recursion call stack space  
+❌ Choosing algorithm based only on best case  
+❌ Not considering competitive programming constraints
+
+---
+
+## Pro Tips for Interviews
+
+💡 **Communicate:** Always explain your thought process  
+💡 **Start with brute force:** Then optimize if needed  
+💡 **State complexity:** Clearly mention both time and space  
+💡 **Trade-offs:** Sometimes $O(n)$ time vs $O(1)$ space is acceptable  
+💡 **Know sorting:** $O(n \log n)$ is often the goal for optimization  
+💡 **Hash maps are gold:** Often reduce $O(n^2)$ to $O(n)$
+
+---
+
+**Video Reference:** [Time and Space Complexity Tutorial](https://youtu.be/FPu9Uld7W-E?si=0pdwIMqskaYP52hq)
+
+**Created for DSA Revision** 📚
+
+---
+
+Happy Learning! 🚀
