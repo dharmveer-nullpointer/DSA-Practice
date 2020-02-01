@@ -450,3 +450,93 @@ Maximum value: i = √n
 
 ---
 
+## Space Complexity
+
+**Definition:** Total memory space a program uses relative to input size
+
+### Formula
+```
+Space Complexity = Input Space + Auxiliary Space
+```
+
+- **Input Space:** Memory to store input data (usually given, can't optimize)
+- **Auxiliary Space:** Extra memory used to solve the problem (what we optimize)
+
+---
+
+### Example 1: No Extra Space
+
+```cpp
+int sum(int arr[], int n) {
+    int total = 0;           // O(1) space
+    for (int i = 0; i < n; i++) {
+        total += arr[i];
+    }
+    return total;
+}
+```
+
+**Space Complexity:**
+- Input space: $O(n)$ for array
+- Auxiliary space: $O(1)$ for `total` and `i`
+- **Total:** $O(n)$, but we say **auxiliary space is $O(1)$**
+
+---
+
+### Example 2: Creating New Array
+
+```cpp
+int* doubleArray(int arr[], int n) {
+    int* result = new int[n];    // O(n) auxiliary space
+    for (int i = 0; i < n; i++) {
+        result[i] = arr[i] * 2;
+    }
+    return result;
+}
+```
+
+**Space Complexity:**
+- Input: $O(n)$
+- Auxiliary: $O(n)$ for `result` array
+- **Total: $O(n) + O(n) = O(n)$**
+
+---
+
+### Example 3: Recursive Space (Call Stack)
+
+```cpp
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+```
+
+**Space Complexity:** $O(n)$
+- Each recursive call adds a frame to call stack
+- Maximum depth: $n$ frames
+
+**Call Stack Visualization:**
+```
+factorial(5)
+    → factorial(4)
+        → factorial(3)
+            → factorial(2)
+                → factorial(1) [returns]
+```
+Maximum $n$ frames in memory at once.
+
+---
+
+### Example 4: Matrix Space
+
+```cpp
+void createMatrix(int n) {
+    int matrix[n][n];  // n × n = n² space
+    // ... operations
+}
+```
+
+**Space Complexity:** $O(n^2)$
+
+---
+
