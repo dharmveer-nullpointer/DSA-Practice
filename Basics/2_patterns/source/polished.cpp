@@ -111,3 +111,26 @@ void pattern8(int n)
     }
 }
 
+// 9. Diamond Star Pattern
+void pattern9(int n)
+{
+    pattern7(n);
+    pattern8(n);
+}
+
+// 10. Half Diamond Star Pattern
+void pattern10(int n)
+{
+    for (int i = 1; i <= 2 * n - 1; i++)
+    {
+        int stars = i;
+        if (i > n)
+            stars = 2 * n - i;
+        for (int j = 1; j <= stars; j++)
+        {
+            cout << "*";
+        }
+        cout << endl;
+    }
+}
+
