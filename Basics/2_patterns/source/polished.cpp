@@ -96,3 +96,18 @@ void pattern7(int n)
     }
 }
 
+// 8. Inverted Star Pyramid
+void pattern8(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        // Spaces
+        for (int j = 0; j < i; j++)
+            cout << " ";
+        // Stars
+        for (int j = 0; j < 2 * n - (2 * i + 1); j++)
+            cout << "*";
+        cout << endl;
+    }
+}
+
