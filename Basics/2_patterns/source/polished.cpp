@@ -181,3 +181,16 @@ void pattern13(int n)
     }
 }
 
+// 14. Increasing Letter Triangle
+void pattern14(int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        for (char ch = 'A'; ch <= 'A' + i; ch++)
+        {
+            cout << ch << " ";
+        }
+        cout << endl;
+    }
+}
+
