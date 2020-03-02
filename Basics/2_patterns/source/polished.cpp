@@ -329,3 +329,55 @@ void pattern21(int n)
     }
 }
 
+// 22. Concentric Square Numbers
+void pattern22(int n)
+{
+    for (int i = 0; i < 2 * n - 1; i++)
+    {
+        for (int j = 0; j < 2 * n - 1; j++)
+        {
+            int top = i;
+            int left = j;
+            int right = (2 * n - 2) - j;
+            int down = (2 * n - 2) - i;
+            // The value is the distance from the nearest edge
+            cout << (n - min(min(top, down), min(left, right))) << " ";
+        }
+        cout << endl;
+    }
+}
+
+int main()
+{
+    int n;
+    cout << "Enter n: ";
+    if (!(cin >> n))
+        return 0;
+
+    cout << "--- Pattern 22 ---" << endl;
+    pattern1(n);  // Change pattern here
+    pattern2(n);  // Change pattern here
+    pattern3(n);  // Change pattern here
+    pattern4(n);  // Change pattern here
+    pattern5(n);  // Change pattern here
+    pattern6(n);  // Change pattern here
+    pattern7(n);  // Change pattern here
+    pattern8(n);  // Change pattern here
+    pattern9(n);  // Change pattern here
+    pattern10(n); // Change pattern here
+    pattern11(n); // Change pattern here
+    pattern12(n); // Change pattern here
+    pattern13(n); // Change pattern here
+    pattern14(n); // Change pattern here
+    pattern15(n); // Change pattern here
+    pattern16(n); // Change pattern here
+    pattern17(n); // Change pattern here
+    pattern18(n); // Change pattern here
+    pattern19(n); // Change pattern here
+    pattern20(n); // Change pattern here
+    pattern21(n); // Change pattern here
+    pattern22(n); // Change pattern here
+
+    return 0;
+}
+
