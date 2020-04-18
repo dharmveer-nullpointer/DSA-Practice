@@ -14,3 +14,11 @@ int digitCnt(int num)
     return count;
 }
 
+// Function to count the number of digits using logarithm
+int digitCnt2(int num)
+{
+    if (num == 0)
+        return 1; // If num is zero, there is only one digit
+    return (log10(num) + 1);
+}
+
