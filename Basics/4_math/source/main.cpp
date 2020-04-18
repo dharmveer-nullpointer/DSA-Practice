@@ -22,3 +22,15 @@ int digitCnt2(int num)
     return (log10(num) + 1);
 }
 
+// Function to reverse the digits of a number
+int reverse(int num)
+{
+    int reverse = 0;
+    while (num > 0)
+    {
+        reverse = reverse * 10 + (num % 10); // Build reversed number
+        num = num / 10;
+    }
+    return reverse;
+}
+
