@@ -34,3 +34,13 @@ int reverse(int num)
     return reverse;
 }
 
+// Function to check if a number is a palindrome
+string palindrome(int num)
+{
+    int c = num;
+    if (c == reverse(num))
+        return "palindrome";
+    else
+        return "not palindrome";
+}
+
