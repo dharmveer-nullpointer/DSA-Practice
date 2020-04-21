@@ -44,3 +44,20 @@ string palindrome(int num)
         return "not palindrome";
 }
 
+// Function to check if a number is an Armstrong number (assumes 3-digit)
+string armstrong(int num)
+{
+    int c = num;
+    int sum = 0;
+    while (num > 0)
+    {
+        int ld = num % 10;   // Extract last digit
+        sum += ld * ld * ld; // Cube the digit and add to sum
+        num /= 10;
+    }
+    if (sum == c)
+        return "armstrong";
+    else
+        return "not armstrong";
+}
+
