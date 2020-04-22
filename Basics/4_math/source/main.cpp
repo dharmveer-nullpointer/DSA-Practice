@@ -79,3 +79,15 @@ string armstrong2(int num)
         return "not armstrong";
 }
 
+// Function to print all divisors of a number (brute force method)
+void printdivisors(int num)
+{
+    for (int i = 1; i <= num; i++)
+    {
+        if (num % i == 0)
+        {
+            cout << i << " ";
+        }
+    }
+}
+
