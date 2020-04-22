@@ -61,3 +61,21 @@ string armstrong(int num)
         return "not armstrong";
 }
 
+// Function to check if a number is an Armstrong number (works for any digit count)
+string armstrong2(int num)
+{
+    int c = num;
+    int dcnt = (int)(log10(num) + 1); // Count total digits
+    int sum = 0;
+    while (num > 0)
+    {
+        int ld = num % 10;    // Extract last digit
+        sum += pow(ld, dcnt); // Raise digit to power of digit count
+        num /= 10;
+    }
+    if (sum == c)
+        return "armstrong";
+    else
+        return "not armstrong";
+}
+
