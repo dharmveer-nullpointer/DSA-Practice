@@ -91,3 +91,20 @@ void printdivisors(int num)
     }
 }
 
+// Function to print all divisors using square root optimization
+void printdivisors2(int num)
+{
+    for (int i = 1; i * i <= num; i++)
+    {
+        if (num % i == 0)
+        {
+            cout << i << " ";
+            // Print the corresponding divisor if it's different
+            if (i != num / i)
+            {
+                cout << num / i << " ";
+            }
+        }
+    }
+}
+
