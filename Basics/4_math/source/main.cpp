@@ -125,3 +125,17 @@ bool primeNum(int num)
     return (count == 2); // Prime numbers have exactly 2 divisors
 }
 
+// Function to find GCD using brute force method (worst case)
+int gcd(int num1, int num2)
+{
+    int gcd = 1;
+    for (int i = 1; i <= min(num1, num2); i++)
+    {
+        if (num1 % i == 0 && num2 % i == 0)
+        {
+            gcd = i; // Update GCD when common divisor found
+        }
+    }
+    return gcd;
+}
+
