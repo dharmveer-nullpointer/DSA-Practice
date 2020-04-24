@@ -108,3 +108,20 @@ void printdivisors2(int num)
     }
 }
 
+// Function to check if a number is prime
+bool primeNum(int num)
+{
+    if (num <= 1)
+        return false;
+
+    int count = 0;
+    for (int i = 1; i <= num; i++)
+    {
+        if (num % i == 0)
+        {
+            count++;
+        }
+    }
+    return (count == 2); // Prime numbers have exactly 2 divisors
+}
+
