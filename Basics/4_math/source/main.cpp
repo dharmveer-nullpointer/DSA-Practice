@@ -152,3 +152,31 @@ void gcd2(int num1, int num2)
     }
 }
 
+// Function to find GCD using Euclidean algorithm (most efficient)
+int gcd3(int num1, int num2)
+{
+    while (num1 > 0 && num2 > 0)
+    {
+        if (num1 > num2)
+            num1 = num1 % num2; // Replace larger number with remainder
+        else
+            num2 = num2 % num1;
+    }
+
+    // Return the non-zero value
+    if (num1 == 0)
+        return num2;
+    return num1;
+}
+
+int main()
+{
+    int num1, num2;
+    cout << "Enter two numbers: ";
+    cin >> num1 >> num2;
+
+    // Find and display GCD
+    gcd2(num1, num2);
+
+    return 0;
+}
