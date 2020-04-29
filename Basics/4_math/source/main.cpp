@@ -139,3 +139,16 @@ int gcd(int num1, int num2)
     return gcd;
 }
 
+// Function to find GCD by iterating from max to min (better for some cases)
+void gcd2(int num1, int num2)
+{
+    for (int i = min(num1, num2); i >= 1; i--)
+    {
+        if (num1 % i == 0 && num2 % i == 0)
+        {
+            cout << i;
+            break; // Exit once first (largest) common divisor is found
+        }
+    }
+}
+
