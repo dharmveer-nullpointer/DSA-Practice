@@ -27,3 +27,33 @@ int n = 12345;
 n = n / 10;  // n becomes 1234
 ```
 
+### Complete Extraction Loop
+
+```cpp
+int n = 7789;
+while (n > 0) {
+    int lastDigit = n % 10;  // Extract last digit
+    // Perform operations with lastDigit
+    cout << lastDigit << " ";  // Output: 9 8 7 7
+    n = n / 10;                // Remove last digit
+}
+```
+
+### Time Complexity Analysis
+
+**Why O(log₁₀ N)?**
+
+For a number with `d` digits:
+- Number of iterations = number of digits
+- A number `N` has `⌊log₁₀(N)⌋ + 1` digits
+
+Example:
+```
+N = 12345 (5 digits)
+log₁₀(12345) = 4.09 → ⌊4.09⌋ + 1 = 5 digits ✓
+```
+
+**Time Complexity:** `O(log₁₀ N)` or simply `O(log N)`
+
+---
+
