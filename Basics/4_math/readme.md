@@ -57,3 +57,40 @@ log₁₀(12345) = 4.09 → ⌊4.09⌋ + 1 = 5 digits ✓
 
 ---
 
+## Common Digit Problems
+
+### 1. Count Digits
+
+#### Method 1: Loop Counter
+```cpp
+int countDigits(int n) {
+    int count = 0;
+    while (n > 0) {
+        count++;
+        n = n / 10;
+    }
+    return count;
+}
+```
+
+**Time Complexity:** O(log₁₀ N)
+
+#### Method 2: Mathematical Formula
+```cpp
+int countDigits(int n) {
+    if (n == 0) return 1;
+    return (int)(log10(n) + 1);
+}
+```
+
+**Time Complexity:** O(1)
+
+**Examples:**
+```cpp
+countDigits(12345);  // Returns 5
+countDigits(7);      // Returns 1
+countDigits(0);      // Returns 1
+```
+
+---
+
