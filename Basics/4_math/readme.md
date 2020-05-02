@@ -94,3 +94,34 @@ countDigits(0);      // Returns 1
 
 ---
 
+### 2. Reverse a Number
+
+#### Algorithm
+```cpp
+int reverseNumber(int n) {
+    int revNum = 0;
+    
+    while (n > 0) {
+        int lastDigit = n % 10;
+        revNum = (revNum * 10) + lastDigit;  // Build reverse number
+        n = n / 10;
+    }
+    
+    return revNum;
+}
+```
+
+**Step-by-step for n = 7789:**
+```
+Iteration 1: lastDigit = 9, revNum = 0 * 10 + 9 = 9,    n = 778
+Iteration 2: lastDigit = 8, revNum = 9 * 10 + 8 = 98,   n = 77
+Iteration 3: lastDigit = 7, revNum = 98 * 10 + 7 = 987, n = 7
+Iteration 4: lastDigit = 7, revNum = 987 * 10 + 7 = 9877, n = 0
+Result: 9877
+```
+
+**Time Complexity:** O(log₁₀ N)  
+**Space Complexity:** O(1)
+
+---
+
