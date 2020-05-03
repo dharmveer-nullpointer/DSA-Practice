@@ -125,3 +125,38 @@ Result: 9877
 
 ---
 
+### 3. Check Palindrome
+
+A number is a palindrome if it reads the same forwards and backwards (e.g., 121, 12321).
+
+#### Algorithm
+```cpp
+bool isPalindrome(int n) {
+    int original = n;  // IMPORTANT: Store original before modifying
+    int revNum = 0;
+    
+    while (n > 0) {
+        int lastDigit = n % 10;
+        revNum = (revNum * 10) + lastDigit;
+        n = n / 10;
+    }
+    
+    return (original == revNum);
+}
+```
+
+**⚠️ Critical Tip:** Always store the original number in a separate variable before the loop, as `n` becomes `0` after extraction!
+
+**Examples:**
+```cpp
+isPalindrome(121);    // true
+isPalindrome(123);    // false
+isPalindrome(12321);  // true
+isPalindrome(1);      // true
+```
+
+**Time Complexity:** O(log₁₀ N)  
+**Space Complexity:** O(1)
+
+---
+
