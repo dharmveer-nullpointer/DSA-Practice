@@ -160,3 +160,63 @@ isPalindrome(1);      // true
 
 ---
 
+### 4. Armstrong Number
+
+**Definition:** A number is an Armstrong number if the sum of cubes of its digits equals the number itself.
+
+**Examples:**
+- 153 = 1³ + 5³ + 3³ = 1 + 125 + 27 = 153 ✓
+- 371 = 3³ + 7³ + 1³ = 27 + 343 + 1 = 371 ✓
+- 123 = 1³ + 2³ + 3³ = 1 + 8 + 27 = 36 ✗
+
+#### Algorithm
+```cpp
+bool isArmstrong(int n) {
+    int original = n;
+    int sum = 0;
+    
+    while (n > 0) {
+        int lastDigit = n % 10;
+        sum += (lastDigit * lastDigit * lastDigit);  // Cube of digit
+        n = n / 10;
+    }
+    
+    return (original == sum);
+}
+```
+
+**Step-by-step for n = 153:**
+```
+Iteration 1: digit = 3, sum = 0 + 3³ = 27
+Iteration 2: digit = 5, sum = 27 + 5³ = 152
+Iteration 3: digit = 1, sum = 152 + 1³ = 153
+153 == 153 → true ✓
+```
+
+**Time Complexity:** O(log₁₀ N)  
+**Space Complexity:** O(1)
+
+#### Generalized Armstrong Number
+For numbers with `k` digits, each digit should be raised to power `k`:
+
+```cpp
+bool isArmstrongGeneral(int n) {
+    int original = n;
+    int k = (int)(log10(n) + 1);  // Count digits
+    int sum = 0;
+    
+    while (n > 0) {
+        int digit = n % 10;
+        sum += pow(digit, k);
+        n = n / 10;
+    }
+    
+    return (original == sum);
+}
+```
+
+**Examples:**
+- 9474 = 9⁴ + 4⁴ + 7⁴ + 4⁴ = 6561 + 256 + 2401 + 256 = 9474 ✓
+
+---
+
