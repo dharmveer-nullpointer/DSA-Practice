@@ -318,3 +318,80 @@ void printDivisorsSorted(int n) {
 
 ---
 
+### 2. Check for Prime Number
+
+**Definition:** A prime number has exactly **two factors**: 1 and itself.
+
+**Examples:**
+- Prime: 2, 3, 5, 7, 11, 13, 17, 19, 23...
+- Not Prime: 1 (only 1 factor), 4 (factors: 1, 2, 4), 6 (factors: 1, 2, 3, 6)
+
+#### Method 1: Brute Force
+```cpp
+bool isPrime(int n) {
+    if (n <= 1) return false;
+    
+    int count = 0;
+    for (int i = 1; i <= n; i++) {
+        if (n % i == 0) {
+            count++;
+        }
+    }
+    
+    return (count == 2);
+}
+```
+
+**Time Complexity:** O(N)
+
+---
+
+#### Method 2: Optimized (Square Root Method)
+```cpp
+bool isPrimeOptimized(int n) {
+    if (n <= 1) return false;
+    if (n == 2 || n == 3) return true;
+    if (n % 2 == 0 || n % 3 == 0) return false;
+    
+    // Check for divisors from 5 to √n
+    for (int i = 5; i * i <= n; i += 6) {
+        if (n % i == 0 || n % (i + 2) == 0) {
+            return false;
+        }
+    }
+    
+    return true;
+}
+```
+
+**Why this works:**
+- All primes > 3 are of the form `6k ± 1`
+- We check divisibility by 2 and 3 first
+- Then check `6k - 1` and `6k + 1` (i.e., i and i+2)
+
+**Time Complexity:** O(√N)  
+**Space Complexity:** O(1)
+
+#### Simple Square Root Method
+```cpp
+bool isPrimeSimple(int n) {
+    if (n <= 1) return false;
+    
+    int count = 0;
+    for (int i = 1; i * i <= n; i++) {
+        if (n % i == 0) {
+            count++;
+            if (i != n / i) {  // If i and n/i are different
+                count++;
+            }
+        }
+    }
+    
+    return (count == 2);
+}
+```
+
+**Time Complexity:** O(√N)
+
+---
+
