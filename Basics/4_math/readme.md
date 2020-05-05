@@ -220,3 +220,101 @@ bool isArmstrongGeneral(int n) {
 
 ---
 
+## Divisors and Prime Numbers
+
+### 1. Print All Divisors
+
+A divisor of `n` is a number that divides `n` completely (remainder = 0).
+
+#### Method 1: Brute Force
+
+```cpp
+void printDivisors(int n) {
+    for (int i = 1; i <= n; i++) {
+        if (n % i == 0) {
+            cout << i << " ";
+        }
+    }
+}
+```
+
+**Example for n = 36:**
+```
+Output: 1 2 3 4 6 9 12 18 36
+```
+
+**Time Complexity:** O(N)  
+**Space Complexity:** O(1)
+
+---
+
+#### Method 2: Optimized (Square Root Method)
+
+**Key Insight:** Divisors come in pairs!
+
+For n = 36:
+```
+1 × 36 = 36  →  Divisors: 1, 36
+2 × 18 = 36  →  Divisors: 2, 18
+3 × 12 = 36  →  Divisors: 3, 12
+4 × 9 = 36   →  Divisors: 4, 9
+6 × 6 = 36   →  Divisor: 6 (only once!)
+```
+
+Notice: After √36 = 6, pairs start repeating in reverse.
+
+```cpp
+void printDivisorsOptimized(int n) {
+    for (int i = 1; i * i <= n; i++) {  // Loop until √n
+        if (n % i == 0) {
+            cout << i << " ";
+            if (i != n / i) {  // Avoid printing square root twice
+                cout << n / i << " ";
+            }
+        }
+    }
+}
+```
+
+**Example for n = 36:**
+```
+i = 1: Print 1 and 36
+i = 2: Print 2 and 18
+i = 3: Print 3 and 12
+i = 4: Print 4 and 9
+i = 6: Print 6 (skip 36/6 = 6, already printed)
+Output: 1 36 2 18 3 12 4 9 6
+```
+
+**⚠️ Efficiency Tip:** Use `i * i <= n` instead of `i <= sqrt(n)` to avoid repeated square root calculations.
+
+**Time Complexity:** O(√N)  
+**Space Complexity:** O(1)
+
+#### Sorted Output Version
+```cpp
+void printDivisorsSorted(int n) {
+    vector<int> divisors;
+    
+    for (int i = 1; i * i <= n; i++) {
+        if (n % i == 0) {
+            divisors.push_back(i);
+            if (i != n / i) {
+                divisors.push_back(n / i);
+            }
+        }
+    }
+    
+    sort(divisors.begin(), divisors.end());
+    
+    for (int d : divisors) {
+        cout << d << " ";
+    }
+}
+```
+
+**Time Complexity:** O(√N) + O(k log k) where k = number of divisors  
+**Space Complexity:** O(k)
+
+---
+
