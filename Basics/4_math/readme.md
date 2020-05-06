@@ -395,3 +395,44 @@ bool isPrimeSimple(int n) {
 
 ---
 
+### Count Factors (Divisors)
+
+```cpp
+int countDivisors(int n) {
+    int count = 0;
+    
+    for (int i = 1; i * i <= n; i++) {
+        if (n % i == 0) {
+            count++;
+            if (i != n / i) {
+                count++;
+            }
+        }
+    }
+    
+    return count;
+}
+```
+
+**Examples:**
+```cpp
+countDivisors(36);  // Returns 9 (divisors: 1,2,3,4,6,9,12,18,36)
+countDivisors(7);   // Returns 2 (divisors: 1,7) - Prime number
+countDivisors(12);  // Returns 6 (divisors: 1,2,3,4,6,12)
+```
+
+**Time Complexity:** O(√N)
+
+---
+
+## GCD/HCF Algorithms
+
+**GCD (Greatest Common Divisor)** or **HCF (Highest Common Factor)**: The largest number that divides both numbers.
+
+**Examples:**
+- gcd(20, 40) = 20
+- gcd(9, 12) = 3
+- gcd(7, 13) = 1 (coprime numbers)
+
+---
+
