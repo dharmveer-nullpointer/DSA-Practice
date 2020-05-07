@@ -436,3 +436,69 @@ countDivisors(12);  // Returns 6 (divisors: 1,2,3,4,6,12)
 
 ---
 
+### Method 1: Brute Force
+
+```cpp
+int gcdBruteForce(int a, int b) {
+    int gcd = 1;
+    
+    // Loop from min(a, b) down to 1
+    for (int i = min(a, b); i >= 1; i--) {
+        if (a % i == 0 && b % i == 0) {
+            gcd = i;
+            break;  // First common divisor is the greatest
+        }
+    }
+    
+    return gcd;
+}
+```
+
+**Time Complexity:** O(min(a, b))  
+**Space Complexity:** O(1)
+
+---
+
+### Method 2: Euclidean Algorithm (Subtraction)
+
+**Key Principle:**
+```
+gcd(a, b) = gcd(a - b, b)  where a > b
+```
+
+**Logic:** The GCD of two numbers doesn't change if we subtract the smaller from the larger.
+
+```cpp
+int gcdEuclidean(int a, int b) {
+    while (a > 0 && b > 0) {
+        if (a > b) {
+            a = a - b;
+        } else {
+            b = b - a;
+        }
+    }
+    
+    // When one becomes 0, the other is the GCD
+    return (a == 0) ? b : a;
+}
+```
+
+**Example: gcd(52, 10)**
+```
+Step 1: a=52, b=10 → a > b → a = 52-10 = 42
+Step 2: a=42, b=10 → a > b → a = 42-10 = 32
+Step 3: a=32, b=10 → a > b → a = 32-10 = 22
+Step 4: a=22, b=10 → a > b → a = 22-10 = 12
+Step 5: a=12, b=10 → a > b → a = 12-10 = 2
+Step 6: a=2, b=10  → b > a → b = 10-2 = 8
+Step 7: a=2, b=8   → b > a → b = 8-2 = 6
+Step 8: a=2, b=6   → b > a → b = 6-2 = 4
+Step 9: a=2, b=4   → b > a → b = 4-2 = 2
+Step 10: a=2, b=2  → a == b → a = 2-2 = 0
+Result: b = 2
+```
+
+**Time Complexity:** O(min(a, b)) in worst case
+
+---
+
