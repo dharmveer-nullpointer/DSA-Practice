@@ -502,3 +502,59 @@ Result: b = 2
 
 ---
 
+### Method 3: Euclidean Algorithm (Modulo) ⭐ **Best Method**
+
+**Key Principle:**
+```
+gcd(a, b) = gcd(a % b, b)  where a > b
+```
+
+**Why modulo is better:** Instead of repeated subtraction, we can use modulo to jump directly to the remainder.
+
+```cpp
+int gcdOptimal(int a, int b) {
+    while (a > 0 && b > 0) {
+        if (a > b) {
+            a = a % b;
+        } else {
+            b = b % a;
+        }
+    }
+    
+    return (a == 0) ? b : a;
+}
+```
+
+**Example: gcd(52, 10)**
+```
+Step 1: a=52, b=10 → a > b → a = 52 % 10 = 2
+Step 2: a=2, b=10  → b > a → b = 10 % 2 = 0
+Step 3: b=0 → return a=2
+Result: 2
+```
+
+**Comparison:**
+- Subtraction method: 10 steps
+- Modulo method: 2 steps ⚡
+
+#### Cleaner Version (STL Alternative)
+```cpp
+int gcdOptimal(int a, int b) {
+    if (b == 0) return a;
+    return gcdOptimal(b, a % b);
+}
+
+// Or use C++ STL
+#include <algorithm>
+int result = __gcd(a, b);  // Built-in function
+```
+
+**Time Complexity:** O(log φ(min(a, b))) where φ ≈ 1.618 (Golden Ratio)
+- In practice: **O(log(min(a, b)))**
+
+**Space Complexity:** 
+- Iterative: O(1)
+- Recursive: O(log(min(a, b))) due to call stack
+
+---
+
