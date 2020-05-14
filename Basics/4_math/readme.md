@@ -558,3 +558,50 @@ int result = __gcd(a, b);  // Built-in function
 
 ---
 
+### LCM (Least Common Multiple)
+
+**Formula:**
+```
+LCM(a, b) = (a × b) / GCD(a, b)
+```
+
+```cpp
+int lcm(int a, int b) {
+    return (a * b) / gcdOptimal(a, b);
+}
+```
+
+**⚠️ Overflow Prevention:**
+```cpp
+long long lcm(int a, int b) {
+    return ((long long)a * b) / gcdOptimal(a, b);
+}
+
+// Or better:
+long long lcm(int a, int b) {
+    return (a / gcdOptimal(a, b)) * b;  // Divide first to avoid overflow
+}
+```
+
+**Examples:**
+```cpp
+lcm(4, 6) = (4 × 6) / gcd(4,6) = 24 / 2 = 12
+lcm(3, 7) = (3 × 7) / gcd(3,7) = 21 / 1 = 21
+```
+
+---
+
+## Quick Reference
+
+### Time Complexity Summary
+
+| Operation | Brute Force | Optimized | Best |
+|-----------|-------------|-----------|------|
+| Count Digits | O(log N) | O(1) with formula | O(1) |
+| Reverse Number | O(log N) | - | O(log N) |
+| Check Palindrome | O(log N) | - | O(log N) |
+| Armstrong Number | O(log N) | - | O(log N) |
+| Print Divisors | O(N) | O(√N) | O(√N) |
+| Check Prime | O(N) | O(√N) | O(√N) |
+| GCD | O(min(a,b)) | O(log(min(a,b))) | O(log(min(a,b))) |
+
