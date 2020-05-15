@@ -605,3 +605,53 @@ lcm(3, 7) = (3 × 7) / gcd(3,7) = 21 / 1 = 21
 | Check Prime | O(N) | O(√N) | O(√N) |
 | GCD | O(min(a,b)) | O(log(min(a,b))) | O(log(min(a,b))) |
 
+### Key Formulas
+
+```cpp
+// Count digits
+digits = (int)(log10(n) + 1)
+
+// Reverse number building
+revNum = (revNum * 10) + lastDigit
+
+// Check divisor pair
+if (i * i <= n) {
+    // i and n/i are both divisors
+}
+
+// GCD-LCM relationship
+LCM(a, b) × GCD(a, b) = a × b
+```
+
+### Important Patterns
+
+#### Digit Extraction Pattern
+```cpp
+while (n > 0) {
+    int digit = n % 10;  // Get last digit
+    // Process digit
+    n = n / 10;          // Remove last digit
+}
+```
+
+#### Square Root Optimization Pattern
+```cpp
+for (int i = 1; i * i <= n; i++) {
+    if (n % i == 0) {
+        // i is a divisor
+        // n/i is also a divisor (if different from i)
+    }
+}
+```
+
+#### Euclidean GCD Pattern
+```cpp
+while (a > 0 && b > 0) {
+    if (a > b) a = a % b;
+    else b = b % a;
+}
+return (a == 0) ? b : a;
+```
+
+---
+
