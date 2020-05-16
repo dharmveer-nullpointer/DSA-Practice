@@ -655,3 +655,92 @@ return (a == 0) ? b : a;
 
 ---
 
+## Practice Problems
+
+### Beginner
+1. Count digits in a number
+2. Check if a number is palindrome
+3. Find sum of digits
+4. Check if number is Armstrong
+
+### Intermediate
+5. Print all divisors in sorted order
+6. Check if number is prime
+7. Find GCD of two numbers
+8. Count prime numbers up to N (Sieve of Eratosthenes)
+
+### Advanced
+9. Find all prime factors of a number
+10. Count divisors in O(√N)
+11. Find GCD of array of numbers
+12. Find smallest number with exactly N divisors
+
+---
+
+## Common Mistakes to Avoid
+
+❌ Forgetting to store original number before modifying it  
+❌ Using `sqrt(n)` in loop condition (calculate once or use `i*i <= n`)  
+❌ Not handling edge cases (n = 0, n = 1, negative numbers)  
+❌ Integer overflow when calculating LCM  
+❌ Checking divisibility without considering number 1  
+❌ Not optimizing prime check to O(√N)  
+❌ Counting square root twice in divisor count
+
+---
+
+## Pro Tips
+
+💡 **Always use `i * i <= n` instead of `i <= sqrt(n)` for efficiency**  
+💡 **Store original number before modification in digit problems**  
+💡 **For LCM calculation, divide first to prevent overflow**  
+💡 **Use built-in `__gcd(a, b)` in competitive programming**  
+💡 **Remember: All primes > 3 are of form 6k ± 1**  
+💡 **Euclidean algorithm with modulo is O(log n), very fast!**  
+💡 **Count divisors pattern appears in many problems**
+
+---
+
+## Useful Code Snippets
+
+### All-in-One Digit Operations
+```cpp
+struct DigitInfo {
+    int count;
+    int sum;
+    int reverse;
+    bool isPalindrome;
+    bool isArmstrong;
+};
+
+DigitInfo analyzeNumber(int n) {
+    DigitInfo info;
+    int original = n;
+    info.reverse = 0;
+    info.sum = 0;
+    info.count = 0;
+    
+    while (n > 0) {
+        int digit = n % 10;
+        info.count++;
+        info.sum += digit;
+        info.reverse = info.reverse * 10 + digit;
+        n /= 10;
+    }
+    
+    info.isPalindrome = (original == info.reverse);
+    
+    // Check Armstrong
+    int temp = original;
+    int armSum = 0;
+    while (temp > 0) {
+        int d = temp % 10;
+        armSum += d * d * d;
+        temp /= 10;
+    }
+    info.isArmstrong = (original == armSum);
+    
+    return info;
+}
+```
+
