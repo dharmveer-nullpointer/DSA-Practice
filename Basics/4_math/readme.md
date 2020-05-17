@@ -744,3 +744,52 @@ DigitInfo analyzeNumber(int n) {
 }
 ```
 
+### Sieve of Eratosthenes (Find all primes up to N)
+```cpp
+vector<bool> sieve(int n) {
+    vector<bool> isPrime(n + 1, true);
+    isPrime[0] = isPrime[1] = false;
+    
+    for (int i = 2; i * i <= n; i++) {
+        if (isPrime[i]) {
+            for (int j = i * i; j <= n; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
+    
+    return isPrime;
+}
+// Time: O(N log log N), Space: O(N)
+```
+
+### Prime Factorization
+```cpp
+vector<int> primeFactors(int n) {
+    vector<int> factors;
+    
+    for (int i = 2; i * i <= n; i++) {
+        while (n % i == 0) {
+            factors.push_back(i);
+            n /= i;
+        }
+    }
+    
+    if (n > 1) {
+        factors.push_back(n);  // n itself is prime
+    }
+    
+    return factors;
+}
+// Time: O(√N)
+```
+
+---
+
+**Video Reference:** [Basic Math for DSA](https://youtu.be/1xNbjMdbjug?si=LiF-OvkGOSky9aTX)
+
+**Created for DSA Revision** 📚
+
+---
+
+Happy Learning! 🚀
