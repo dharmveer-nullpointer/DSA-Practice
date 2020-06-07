@@ -14,3 +14,10 @@ void printNum(int i,int n) {
     printNum(i+1,n);
 
 }
+//print a number n to 1 times
+void printNumOp(int i,int n) {
+    if (i < 1 ) return;
+    cout << i << endl;
+    printNumOp(i-1, n);
+}
+
