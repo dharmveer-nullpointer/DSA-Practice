@@ -21,3 +21,11 @@ void printNumOp(int i,int n) {
     printNumOp(i-1, n);
 }
 
+//print a number 1 to n time using backtracking
+
+void numback(int i, int n) {
+    if (i < 1) return;
+    numback(i-1, n);
+    cout << i;
+}
+
