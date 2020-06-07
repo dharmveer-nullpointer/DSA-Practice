@@ -29,3 +29,17 @@ void numback(int i, int n) {
     cout << i;
 }
 
+//print a number n to 1 using backtracking
+
+void numback2(int i, int n) {
+    if (i > n) return;
+    numback2(i+1, n);
+    cout << i;
+}
+
+int main() {
+    int n = 5;
+    numback2(1, n);
+
+    return 0;
+}
