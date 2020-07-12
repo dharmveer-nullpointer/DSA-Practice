@@ -18,3 +18,15 @@ void bruteForce(int arr[], int n, int queries[], int q) {
 }
 
 
+void hashing(int arr[], int n, int queries[], int q) {
+    int hashArr[13] = {0};
+    for (int i = 0; i < n; i++) {
+        hashArr[arr[i]]++;
+    }
+
+    for (int j = 0; j < q; j++) {
+        int x = queries[j];
+        cout << "number " << x << " comes " << hashArr[x] << " times" << endl;
+    }
+}
+
