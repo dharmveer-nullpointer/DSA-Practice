@@ -41,3 +41,35 @@ Output:
 
 ---
 
+### ❌ Brute Force Approach
+
+**Method:** For each query, iterate through the entire array and count.
+
+```cpp
+for (int i = 0; i < Q; i++) {
+    int x = queries[i];
+    int count = 0;
+    
+    for (int j = 0; j < N; j++) {
+        if (arr[j] == x) count++;
+    }
+    
+    cout << x << " appears " << count << " times\n";
+}
+```
+
+**Time Complexity:** `O(Q × N)`
+
+**Problem:**
+- If Q = 10⁵ and N = 10⁵
+- Total operations = 10¹⁰
+- Time = 10¹⁰ / 10⁸ = **100 seconds** ⚠️
+- Most platforms have **1-2 second** time limit
+- Result: **TLE (Time Limit Exceeded)** ❌
+
+> **⏰ Time Limit Rule:** Most competitive programming platforms allow ~10⁸ operations per second.
+
+---
+
+---
+
