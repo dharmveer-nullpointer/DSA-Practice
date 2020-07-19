@@ -73,3 +73,51 @@ for (int i = 0; i < Q; i++) {
 
 ---
 
+## 2. Hashing Concept
+
+### 🔑 Definition
+**Hashing = Pre-storing + Fetching**
+
+Instead of counting every time, we:
+1. **Pre-store** all frequencies once → O(N)
+2. **Fetch** instantly when queried → O(1)
+
+---
+
+### ✅ Hashing Approach
+
+**Step 1:** Create a hash array where:
+- **Index** = the number
+- **Value at index** = frequency of that number
+
+**Step 2:** Pre-compute frequencies
+
+**Step 3:** Answer queries in O(1)
+
+```cpp
+// Step 1: Create hash array
+int hash[13] = {0};
+
+// Step 2: Pre-store
+for (int i = 0; i < N; i++) {
+    hash[arr[i]]++;
+}
+
+// Step 3: Fetch
+for (int i = 0; i < Q; i++) {
+    int x = queries[i];
+    cout << x << " appears " << hash[x] << " times\n";
+}
+```
+
+**Time Complexity:** `O(N + Q)` ✅
+
+**Example:**
+- N = 10⁵, Q = 10⁵
+- Operations = 2 × 10⁵
+- Time = **0.002 seconds** 🚀
+
+---
+
+---
+
