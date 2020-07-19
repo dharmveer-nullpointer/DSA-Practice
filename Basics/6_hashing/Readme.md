@@ -195,3 +195,42 @@ Value: [0][2][2][1][0][0]...
 
 ---
 
+## 4. Array Size Limits & Memory Constraints
+
+### 🚨 CRITICAL MEMORY RULES
+
+#### **Inside `main()` (Local/Stack Memory)**
+
+| Data Type | Maximum Size | Memory |
+|-----------|--------------|--------|
+| `int` | ~10⁶ (1 million) | 4 MB |
+| `bool` | ~10⁷ (10 million) | 1.25 MB |
+
+```cpp
+int main() {
+    int hash[1000000]; // ✅ OK
+    int hash[10000000]; // ❌ Segmentation Fault
+    
+    bool hash[10000000]; // ✅ OK (bool uses less space)
+}
+```
+
+---
+
+#### **Global Declaration (Heap Memory)**
+
+| Data Type | Maximum Size | Memory |
+|-----------|--------------|--------|
+| `int` | ~10⁷ (10 million) | 40 MB |
+| `bool` | ~10⁸ (100 million) | 12.5 MB |
+
+```cpp
+int hash[10000000]; // ✅ OK (global)
+
+int main() {
+    // Use hash array here
+}
+```
+
+---
+
