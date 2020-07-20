@@ -234,3 +234,30 @@ int main() {
 
 ---
 
+### ⚠️ When Array Hashing Fails
+
+**Problem:** If numbers are too large (e.g., 10⁹ or 10¹⁸)
+
+```cpp
+Array: [1000000000, 999999999, 1000000001]
+
+// Need: hash[1000000000]
+// Size: 10^9 integers = 4 GB ❌ NOT POSSIBLE
+```
+
+**Solution:** Use **Maps** instead! 🗺️
+
+---
+
+### 📝 Memory Limit Summary Table
+
+| Scenario | Max Array Size | Where to Declare |
+|----------|----------------|------------------|
+| Numbers ≤ 10⁶ | 10⁶ | Inside `main()` |
+| Numbers ≤ 10⁷ | 10⁷ | Global |
+| Numbers > 10⁷ | - | Use Map/Unordered Map |
+
+---
+
+---
+
