@@ -337,3 +337,60 @@ Value: [2][2][2][1][1][1][0]...
 
 ---
 
+### 🔤 Method 2: All Characters (256 ASCII)
+
+**Concept:** Use the character's ASCII value directly as index
+
+**No subtraction needed!**
+
+```cpp
+int hash[256] = {0};
+
+for (int i = 0; i < s.length(); i++) {
+    hash[s[i]]++; // C++ automatically converts char to ASCII
+}
+
+// Query
+char c;
+cin >> c;
+cout << hash[c] << endl; // Direct access
+```
+
+---
+
+#### **ASCII Values Reference:**
+
+| Character | ASCII Value |
+|-----------|-------------|
+| 'A' - 'Z' | 65 - 90 |
+| 'a' - 'z' | 97 - 122 |
+| '0' - '9' | 48 - 57 |
+| Space ' ' | 32 |
+| '!' | 33 |
+
+---
+
+#### **Example:**
+
+**String:** `"Hello World!"`
+
+```
+'H' = 72 → hash[72]++
+'e' = 101 → hash[101]++
+'l' = 108 → hash[108]++ (appears 3 times)
+'o' = 111 → hash[111]++ (appears 2 times)
+' ' = 32 → hash[32]++
+'W' = 87 → hash[87]++
+'r' = 114 → hash[114]++
+'d' = 100 → hash[100]++
+'!' = 33 → hash[33]++
+```
+
+**Query:**
+```cpp
+cout << hash['l']; // Output: 3
+cout << hash['o']; // Output: 2
+```
+
+---
+
