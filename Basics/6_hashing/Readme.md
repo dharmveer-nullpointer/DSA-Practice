@@ -261,3 +261,79 @@ Array: [1000000000, 999999999, 1000000001]
 
 ---
 
+## 5. Character Hashing
+
+### 🔤 Method 1: Lowercase Letters Only (26 slots)
+
+**Concept:** Map 'a'-'z' to indices 0-25
+
+**Formula:** `index = char - 'a'`
+
+**Example:**
+```
+'a' - 'a' = 97 - 97 = 0
+'b' - 'a' = 98 - 97 = 1
+'c' - 'a' = 99 - 97 = 2
+...
+'z' - 'a' = 122 - 97 = 25
+```
+
+---
+
+#### **Implementation:**
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+    
+    // Pre-compute
+    int hash[26] = {0};
+    for (int i = 0; i < s.length(); i++) {
+        hash[s[i] - 'a']++;
+    }
+    
+    // Query
+    int q;
+    cin >> q;
+    
+    while (q--) {
+        char c;
+        cin >> c;
+        cout << hash[c - 'a'] << endl;
+    }
+    
+    return 0;
+}
+```
+
+---
+
+#### **Dry Run:**
+
+**String:** `"abcdabefc"`
+
+| i | s[i] | s[i] - 'a' | Operation | Hash State |
+|---|------|------------|-----------|------------|
+| 0 | 'a' | 0 | hash[0]++ | [1,0,0,...] |
+| 1 | 'b' | 1 | hash[1]++ | [1,1,0,...] |
+| 2 | 'c' | 2 | hash[2]++ | [1,1,1,...] |
+| 3 | 'd' | 3 | hash[3]++ | [1,1,1,1,...] |
+| 4 | 'a' | 0 | hash[0]++ | [2,1,1,1,...] |
+| 5 | 'b' | 1 | hash[1]++ | [2,2,1,1,...] |
+| 6 | 'e' | 4 | hash[4]++ | [2,2,1,1,1,...] |
+| 7 | 'f' | 5 | hash[5]++ | [2,2,1,1,1,1,...] |
+| 8 | 'c' | 2 | hash[2]++ | [2,2,2,1,1,1,...] |
+
+**Final:**
+```
+Index: [a][b][c][d][e][f][g]...
+Value: [2][2][2][1][1][1][0]...
+```
+
+---
+
