@@ -394,3 +394,41 @@ cout << hash['o']; // Output: 2
 
 ---
 
+### ⚠️ Important: Uppercase vs Lowercase
+
+**Problem with Method 1:**
+
+```cpp
+int hash[26] = {0};
+char c = 'C'; // Uppercase
+
+int index = c - 'a';
+// 'C' = 67, 'a' = 97
+// index = 67 - 97 = -30 ❌ NEGATIVE INDEX!
+```
+
+**This causes:**
+- **Undefined Behavior** (accessing memory before array)
+- **Segmentation Fault** (possible crash)
+- **Random values** (if memory contains garbage)
+
+---
+
+**Solution:**
+
+**Option 1:** Use 256-size array
+```cpp
+int hash[256] = {0};
+hash['C']++; // Safe! Index = 67
+hash['c']++; // Safe! Index = 99
+```
+
+**Option 2:** Use Map
+```cpp
+unordered_map<char, int> mpp;
+mpp['C']++; // Safe!
+mpp['c']++; // Safe!
+```
+
+---
+
