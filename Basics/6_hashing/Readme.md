@@ -432,3 +432,43 @@ mpp['c']++; // Safe!
 
 ---
 
+### 📊 Character Hashing Decision Tree
+
+```
+What type of characters?
+│
+├─ Only lowercase (a-z)
+│  └─> Use hash[26] with (char - 'a')
+│
+├─ Only uppercase (A-Z)
+│  └─> Use hash[26] with (char - 'A')
+│
+├─ Mixed case or special characters
+│  └─> Use hash[256] with direct ASCII
+│
+└─ Very large character set (Unicode, etc.)
+   └─> Use unordered_map<char, int>
+```
+
+---
+
+---
+
+## 6. Maps & Unordered Maps
+
+### 🗺️ When to Use Maps?
+
+**Problem:** Numbers are too large for arrays
+
+**Example:**
+```cpp
+Array: [1000000000, 2, 1000000000, 3, 2]
+// Need hash[1000000000] = impossible!
+```
+
+**Solution:** Maps store only elements that exist!
+
+---
+
+---
+
