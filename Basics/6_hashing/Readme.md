@@ -472,3 +472,135 @@ Array: [1000000000, 2, 1000000000, 3, 2]
 
 ---
 
+### 📘 Type 1: `std::map` (Ordered Map)
+
+#### **Features:**
+✅ Stores keys in **sorted order**  
+✅ Implemented using **Red-Black Tree** (self-balancing BST)  
+✅ Time Complexity: **O(log N)** for insert/search/delete  
+
+---
+
+#### **Syntax:**
+
+```cpp
+#include <iostream>
+#include <map>
+using namespace std;
+
+int main() {
+    map<int, int> mpp; // <key_type, value_type>
+    
+    // Insert/Update
+    mpp[1] = 5;
+    mpp[2] = 3;
+    mpp[3]++; // Increment
+    
+    // Access
+    cout << mpp[1]; // 5
+    cout << mpp[100]; // 0 (returns 0 if key doesn't exist)
+    
+    // Check existence
+    if (mpp.find(2) != mpp.end()) {
+        cout << "Found!";
+    }
+    
+    // Iterate (sorted order!)
+    for (auto it : mpp) {
+        cout << it.first << " -> " << it.second << endl;
+    }
+    
+    return 0;
+}
+```
+
+---
+
+#### **Complete Example:**
+
+```cpp
+#include <iostream>
+#include <map>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    int arr[n];
+    
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    
+    // Pre-compute
+    map<int, int> mpp;
+    for (int i = 0; i < n; i++) {
+        mpp[arr[i]]++;
+    }
+    
+    // Queries
+    int q;
+    cin >> q;
+    
+    while (q--) {
+        int number;
+        cin >> number;
+        cout << mpp[number] << endl;
+    }
+    
+    return 0;
+}
+```
+
+---
+
+#### **Dry Run:**
+
+**Array:** `[1000000000, 2, 1000000000, 3, 2]`
+
+**Pre-storing:**
+
+| Step | Element | Operation | Map State |
+|------|---------|-----------|-----------|
+| 1 | 1000000000 | mpp[1000000000]++ | {1000000000→1} |
+| 2 | 2 | mpp[2]++ | {2→1, 1000000000→1} (sorted!) |
+| 3 | 1000000000 | mpp[1000000000]++ | {2→1, 1000000000→2} |
+| 4 | 3 | mpp[3]++ | {2→1, 3→1, 1000000000→2} |
+| 5 | 2 | mpp[2]++ | {2→2, 3→1, 1000000000→2} |
+
+**Final Map (sorted by key):**
+```
+{
+    2 → 2,
+    3 → 1,
+    1000000000 → 2
+}
+```
+
+**Key Advantage:** Only 3 entries instead of 1 billion! 🎉
+
+---
+
+#### **Iterating Through Map:**
+
+```cpp
+// Method 1: Range-based for loop
+for (auto it : mpp) {
+    cout << it.first << " -> " << it.second << endl;
+}
+
+// Method 2: Iterator
+for (auto it = mpp.begin(); it != mpp.end(); it++) {
+    cout << it->first << " -> " << it->second << endl;
+}
+
+// Output (always sorted):
+// 2 -> 2
+// 3 -> 1
+// 1000000000 -> 2
+```
+
+---
+
+---
+
