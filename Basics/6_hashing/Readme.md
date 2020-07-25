@@ -604,3 +604,90 @@ for (auto it = mpp.begin(); it != mpp.end(); it++) {
 
 ---
 
+### 📗 Type 2: `std::unordered_map` (Hash Map)
+
+#### **Features:**
+✅ **No specific order** (faster than map)  
+✅ Implemented using **Hash Table with Chaining**  
+✅ Time Complexity:  
+   - **Average/Best Case:** O(1)  
+   - **Worst Case:** O(N) (rare, due to collisions)
+
+---
+
+#### **Syntax:**
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+using namespace std;
+
+int main() {
+    unordered_map<int, int> mpp;
+    
+    mpp[1] = 5;
+    mpp[2] = 3;
+    mpp[5]++;
+    
+    cout << mpp[1]; // 5
+    
+    // Iterate (random order!)
+    for (auto it : mpp) {
+        cout << it.first << " -> " << it.second << endl;
+    }
+    
+    return 0;
+}
+```
+
+---
+
+#### **Same Example with Unordered Map:**
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+using namespace std;
+
+int main() {
+    int arr[] = {1000000000, 2, 1000000000, 3, 2};
+    int n = 5;
+    
+    unordered_map<int, int> mpp;
+    
+    for (int i = 0; i < n; i++) {
+        mpp[arr[i]]++;
+    }
+    
+    // Query
+    cout << mpp[1000000000]; // 2
+    cout << mpp[2]; // 2
+    
+    return 0;
+}
+```
+
+**Final Map (random order):**
+```
+Possible output:
+{
+    1000000000 → 2,
+    3 → 1,
+    2 → 2
+}
+
+OR
+
+{
+    2 → 2,
+    1000000000 → 2,
+    3 → 1
+}
+```
+
+**Order is unpredictable!** But **O(1) access** 🚀
+
+---
+
+---
+
