@@ -691,3 +691,48 @@ OR
 
 ---
 
+### ⚖️ Map vs Unordered Map Comparison
+
+| Feature | `map` | `unordered_map` |
+|---------|-------|-----------------|
+| **Ordering** | Sorted (ascending by key) | No order |
+| **Implementation** | Red-Black Tree (BST) | Hash Table |
+| **Insert** | O(log N) | O(1) average, O(N) worst |
+| **Search** | O(log N) | O(1) average, O(N) worst |
+| **Delete** | O(log N) | O(1) average, O(N) worst |
+| **Space** | O(N) | O(N) |
+| **When to Use** | Need sorted order | Need speed |
+| **Cache Performance** | Better (tree traversal) | Can be worse |
+
+---
+
+### 🎯 Which One to Choose?
+
+#### **Strategy:**
+
+```
+1. Start with unordered_map (faster on average)
+   ↓
+2. If you get TLE (Time Limit Exceeded)
+   ↓
+3. Switch to map
+   ↓
+4. If you need sorted output
+   ↓
+   Use map from the beginning
+```
+
+---
+
+#### **Example Scenarios:**
+
+| Requirement | Use |
+|-------------|-----|
+| Just need frequency | `unordered_map` |
+| Need sorted output | `map` |
+| Getting TLE with unordered_map | `map` |
+| Numbers > 10⁷ | Either map |
+| Need fastest average time | `unordered_map` |
+
+---
+
