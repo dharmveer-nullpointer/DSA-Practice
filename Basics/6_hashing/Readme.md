@@ -736,3 +736,47 @@ OR
 
 ---
 
+### 📌 Important Map Operations
+
+```cpp
+unordered_map<int, int> mpp;
+
+// Insert/Update
+mpp[key] = value;
+mpp[key]++; // Increment
+
+// Access
+int val = mpp[key]; // Returns 0 if key doesn't exist
+
+// Check if key exists
+if (mpp.find(key) != mpp.end()) {
+    // Key exists
+}
+
+// Or use count
+if (mpp.count(key)) {
+    // Key exists
+}
+
+// Erase
+mpp.erase(key);
+
+// Size
+int size = mpp.size();
+
+// Clear all
+mpp.clear();
+```
+
+---
+
+---
+
+## 7. Internal Implementation & Collisions
+
+### 🔧 How Does Hashing Work Internally?
+
+When you use `unordered_map`, it uses a **hash function** to convert keys into array indices.
+
+---
+
