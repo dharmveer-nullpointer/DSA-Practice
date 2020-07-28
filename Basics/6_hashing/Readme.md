@@ -780,3 +780,40 @@ When you use `unordered_map`, it uses a **hash function** to convert keys into a
 
 ---
 
+### 🎲 The Division Method
+
+**Most common internal hashing technique**
+
+**Formula:**
+```
+hash_index = key % table_size
+```
+
+**Example:**
+```
+Table size = 10
+
+Number 18 → 18 % 10 = 8 (store at index 8)
+Number 25 → 25 % 10 = 5 (store at index 5)
+Number 8  → 8 % 10 = 8  (store at index 8) ⚠️
+Number 28 → 28 % 10 = 8 (store at index 8) ⚠️
+```
+
+---
+
+### 💥 What is a Collision?
+
+**Collision:** When two different keys hash to the **same index**
+
+**Example:**
+```
+8 % 10 = 8
+18 % 10 = 8
+28 % 10 = 8
+38 % 10 = 8
+
+All map to index 8 → COLLISION!
+```
+
+---
+
