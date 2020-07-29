@@ -817,3 +817,40 @@ All map to index 8 → COLLISION!
 
 ---
 
+### 🔗 Handling Collisions: Linear Chaining
+
+**Technique:** Store multiple elements at the same index using a **linked list**
+
+---
+
+#### **Visual Representation:**
+
+```
+Hash Table (size 10):
+
+Index 0: []
+Index 1: []
+Index 2: [42]
+Index 3: [33] → [73]
+Index 4: []
+Index 5: [25]
+Index 6: []
+Index 7: []
+Index 8: [8] → [18] → [28] → [38]  (chained!)
+Index 9: []
+```
+
+---
+
+#### **How Search Works:**
+
+**Searching for 28:**
+
+1. Calculate hash: `28 % 10 = 8`
+2. Go to index 8
+3. Traverse linked list: `8 → 18 → 28` ✅ Found!
+
+**Time:** Depends on chain length
+
+---
+
