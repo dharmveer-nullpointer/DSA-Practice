@@ -854,3 +854,60 @@ Index 9: []
 
 ---
 
+### ⏱️ Time Complexity Analysis
+
+#### **Best Case (No Collisions):**
+- Each index has exactly 1 element
+- Direct access: **O(1)**
+
+```
+Index 0: [10]
+Index 1: [21]
+Index 2: [32]
+Index 3: [43]
+...
+```
+
+---
+
+#### **Average Case (Few Collisions):**
+- Good hash function distributes elements evenly
+- Each index has ~2-3 elements
+- Still **O(1)** on average
+
+```
+Index 0: [10]
+Index 1: [21] → [31]
+Index 2: [32]
+Index 3: [43] → [53] → [63]
+...
+```
+
+---
+
+#### **Worst Case (All Collisions):**
+- All elements hash to the **same index**
+- Forms a linear linked list
+- Search/Insert/Delete: **O(N)** ❌
+
+```
+Index 0: []
+Index 1: []
+...
+Index 8: [8] → [18] → [28] → [38] → [48] → [58] → ...
+...
+```
+
+**Example:**
+```
+Numbers: [10, 20, 30, 40, 50, 60, 70]
+Table size: 10
+All hash to: 10 % 10 = 0
+
+Index 0: [10] → [20] → [30] → [40] → [50] → [60] → [70]
+```
+
+Searching for 70 requires checking all 7 elements → O(N)
+
+---
+
