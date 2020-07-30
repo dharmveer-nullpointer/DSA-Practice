@@ -911,3 +911,41 @@ Searching for 70 requires checking all 7 elements → O(N)
 
 ---
 
+### 🎯 Why Unordered Map is O(1) Average
+
+**Good hash functions:**
+- Distribute keys **uniformly** across table
+- Minimize collisions
+- Keep chains short
+
+**Example of Good Distribution:**
+```
+Keys: [18, 25, 8, 33, 42, 17, 51, 64, 73, 99]
+Table size: 10
+
+18 % 10 = 8
+25 % 10 = 5
+8 % 10 = 8
+33 % 10 = 3
+42 % 10 = 2
+17 % 10 = 7
+51 % 10 = 1
+64 % 10 = 4
+73 % 10 = 3
+99 % 10 = 9
+
+Distribution:
+Index 1: [51]
+Index 2: [42]
+Index 3: [33] → [73]  (small chain)
+Index 4: [64]
+Index 5: [25]
+Index 7: [17]
+Index 8: [18] → [8]   (small chain)
+Index 9: [99]
+
+Most indices: 1-2 elements → O(1) ✅
+```
+
+---
+
