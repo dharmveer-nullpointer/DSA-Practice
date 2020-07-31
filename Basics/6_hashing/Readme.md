@@ -949,3 +949,117 @@ Most indices: 1-2 elements → O(1) ✅
 
 ---
 
+### 🔍 Internal Hash Table Structure
+
+```cpp
+// Simplified internal structure
+class UnorderedMap {
+    struct Node {
+        int key;
+        int value;
+        Node* next;
+    };
+    
+    vector<Node*> table; // Array of linked lists
+    int table_size;
+    
+    int hash(int key) {
+        return key % table_size;
+    }
+    
+    void insert(int key, int value) {
+        int index = hash(key);
+        // Insert at table[index] (chaining)
+    }
+};
+```
+
+---
+
+---
+
+## 8. Key Types & Constraints
+
+### 🗝️ What Can Be Used as Keys?
+
+#### **`map` (More Flexible)**
+
+✅ Can use almost any data type:
+- Primitive types: `int`, `long`, `double`, `string`
+- **Pairs:** `pair<int, int>`
+- **Vectors:** Not recommended but possible
+
+```cpp
+map<int, int> m1; // ✅
+map<string, int> m2; // ✅
+map<pair<int, int>, int> m3; // ✅
+map<char, int> m4; // ✅
+```
+
+**Example with Pair:**
+```cpp
+map<pair<int, int>, string> mpp;
+
+mpp[{1, 2}] = "Point A";
+mpp[{3, 4}] = "Point B";
+
+cout << mpp[{1, 2}]; // "Point A"
+```
+
+---
+
+#### **`unordered_map` (Restricted)**
+
+⚠️ Can only use types with predefined hash functions:
+- Primitive types: `int`, `long`, `double`, `string`
+- **Cannot use:** `pair`, `vector` (without custom hash)
+
+```cpp
+unordered_map<int, int> m1; // ✅
+unordered_map<string, int> m2; // ✅
+unordered_map<pair<int, int>, int> m3; // ❌ ERROR!
+```
+
+**Why?**
+- Unordered map needs a hash function
+- Pairs don't have a default hash function
+
+---
+
+#### **Using Pair in Unordered Map (Advanced)**
+
+You need to provide a **custom hash function**:
+
+```cpp
+struct PairHash {
+    size_t operator()(const pair<int, int>& p) const {
+        return hash<int>()(p.first) ^ hash<int>()(p.second);
+    }
+};
+
+unordered_map<pair<int, int>, int, PairHash> mpp;
+mpp[{1, 2}] = 5; // ✅ Now it works
+```
+
+**Recommendation:** Just use `map` if you need pair keys!
+
+---
+
+### 📊 Key Type Summary
+
+| Key Type | `map` | `unordered_map` |
+|----------|-------|-----------------|
+| `int` | ✅ | ✅ |
+| `long` | ✅ | ✅ |
+| `double` | ✅ | ✅ |
+| `string` | ✅ | ✅ |
+| `char` | ✅ | ✅ |
+| `pair<int, int>` | ✅ | ❌ (need custom hash) |
+| `vector<int>` | ❌ (not recommended) | ❌ |
+
+---
+
+---
+
+## 9. Time & Space Complexity Summary
+
