@@ -1063,3 +1063,61 @@ mpp[{1, 2}] = 5; // ✅ Now it works
 
 ## 9. Time & Space Complexity Summary
 
+### ⏱️ Complete Complexity Table
+
+| Technique | Pre-store | Query | Space | Range Limit |
+|-----------|-----------|-------|-------|-------------|
+| **Array (local)** | O(N) | O(1) | O(max_value) | ≤ 10⁶ |
+| **Array (global)** | O(N) | O(1) | O(max_value) | ≤ 10⁷ |
+| **Map** | O(N log N) | O(log N) | O(unique) | Any |
+| **Unordered Map** | O(N) avg | O(1) avg | O(unique) | Any |
+
+---
+
+### 🔍 Detailed Analysis
+
+#### **1. Array Hashing**
+```
+Pre-store: for (int i = 0; i < N; i++) hash[arr[i]]++;
+→ O(N)
+
+Query: cout << hash[x];
+→ O(1)
+
+Space: hash[MAX_VALUE]
+→ O(MAX_VALUE)
+```
+
+**When MAX_VALUE is small:** Very efficient!  
+**When MAX_VALUE is large:** Wastes memory!
+
+---
+
+#### **2. Map (Ordered)**
+```
+Pre-store: for (int i = 0; i < N; i++) mpp[arr[i]]++;
+→ O(N log N) (each insertion is O(log N))
+
+Query: cout << mpp[x];
+→ O(log N) (tree search)
+
+Space: Only stores unique elements
+→ O(number of unique elements)
+```
+
+---
+
+#### **3. Unordered Map**
+```
+Pre-store: for (int i = 0; i < N; i++) mpp[arr[i]]++;
+→ O(N) average (each insertion is O(1) average)
+
+Query: cout << mpp[x];
+→ O(1) average, O(N) worst
+
+Space: Only stores unique elements
+→ O(number of unique elements)
+```
+
+---
+
