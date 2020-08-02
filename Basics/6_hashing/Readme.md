@@ -1121,3 +1121,38 @@ Space: Only stores unique elements
 
 ---
 
+### 📈 Real-World Performance
+
+**Test Case:** N = 10⁵, Q = 10⁵, Numbers range up to 10⁹
+
+| Method | Pre-store Time | Query Time | Total Time |
+|--------|----------------|------------|------------|
+| Brute Force | - | O(Q × N) | 10¹⁰ ops (~100s) ❌ |
+| Array | - | - | Can't use (too large) |
+| Map | O(N log N) | O(Q log N) | ~10⁶ ops (~0.01s) ✅ |
+| Unordered Map | O(N) | O(Q) | ~2×10⁵ ops (~0.002s) 🚀 |
+
+---
+
+---
+
+## 10. Important Tips & Best Practices
+
+### 💡 Tip 1: Array Size Limits (CRITICAL)
+
+```cpp
+// Inside main()
+int hash[1000000]; // ✅ OK (~10^6)
+int hash[10000000]; // ❌ Segmentation Fault
+
+// Global
+int hash[10000000]; // ✅ OK (~10^7)
+
+// Boolean arrays use less memory
+bool hash[10000000]; // ✅ OK inside main() (~10^7)
+```
+
+**Rule:** Always check if your numbers fit within array limits!
+
+---
+
