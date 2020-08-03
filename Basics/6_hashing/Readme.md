@@ -1156,3 +1156,37 @@ bool hash[10000000]; // ✅ OK inside main() (~10^7)
 
 ---
 
+### 💡 Tip 2: Character Hashing Warning
+
+```cpp
+// WRONG for uppercase
+int hash[26] = {0};
+char c = 'C';
+hash[c - 'a']++; // ❌ Negative index! Undefined behavior
+
+// CORRECT
+int hash[256] = {0};
+hash[c]++; // ✅ Works for any character
+```
+
+**Lesson:** Use 256-size array for mixed-case strings!
+
+---
+
+### 💡 Tip 3: Map Performance Strategy
+
+```
+Always start with: unordered_map
+↓
+If TLE occurs
+↓
+Switch to: map
+```
+
+**Why?**
+- `unordered_map` is O(1) average (faster)
+- Worst case O(N) is **rare** in practice
+- `map` is reliable O(log N) always
+
+---
+
