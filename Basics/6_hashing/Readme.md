@@ -1190,3 +1190,48 @@ Switch to: map
 
 ---
 
+### 💡 Tip 4: Pre-computation Optimization
+
+You can combine input and pre-computation:
+
+```cpp
+// Method 1: Separate loops
+for (int i = 0; i < n; i++) {
+    cin >> arr[i];
+}
+for (int i = 0; i < n; i++) {
+    hash[arr[i]]++;
+}
+
+// Method 2: Combined (saves one loop)
+for (int i = 0; i < n; i++) {
+    cin >> arr[i];
+    hash[arr[i]]++; // Pre-compute while taking input
+}
+```
+
+**Note:** Both are still O(N), but Method 2 is slightly faster in practice!
+
+---
+
+### 💡 Tip 5: When Maps Return 0
+
+```cpp
+map<int, int> mpp;
+cout << mpp[100]; // Prints 0 (key doesn't exist)
+
+// This CREATES the key with value 0!
+mpp[100]; // Now mpp = {100 → 0}
+```
+
+**Safe way to check:**
+```cpp
+if (mpp.find(100) != mpp.end()) {
+    cout << mpp[100];
+} else {
+    cout << "Not found";
+}
+```
+
+---
+
