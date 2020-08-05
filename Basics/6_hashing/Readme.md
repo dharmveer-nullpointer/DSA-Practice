@@ -1235,3 +1235,33 @@ if (mpp.find(100) != mpp.end()) {
 
 ---
 
+### 💡 Tip 6: Avoid Accessing Non-existent Keys
+
+```cpp
+unordered_map<int, int> mpp;
+
+// BAD: Creates key with value 0
+int val = mpp[999]; // mpp now has {999 → 0}
+
+// GOOD: Check first
+if (mpp.count(999)) {
+    int val = mpp[999];
+}
+```
+
+---
+
+### 💡 Tip 7: Time Limit Expectations
+
+**Competitive Programming Standards:**
+- **10⁸ operations** ≈ 1 second
+- **10⁶ operations** ≈ 0.01 second
+- **10¹⁰ operations** ≈ 100 seconds (TLE!)
+
+**Target complexity:**
+- N ≤ 10⁵ → O(N log N) or better
+- N ≤ 10⁶ → O(N) or better
+- N ≤ 10⁸ → O(N) with tight constant
+
+---
+
