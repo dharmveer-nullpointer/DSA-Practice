@@ -1265,3 +1265,57 @@ if (mpp.count(999)) {
 
 ---
 
+### 💡 Tip 8: Space vs Time Tradeoff
+
+Hashing **trades space for time**:
+
+```
+Without Hashing:
+- Time: O(Q × N)
+- Space: O(1)
+
+With Hashing:
+- Time: O(N + Q)
+- Space: O(N) or O(unique elements)
+```
+
+**Worth it?** Almost always YES in competitive programming!
+
+---
+
+### 💡 Tip 9: Character Auto-conversion
+
+```cpp
+int hash[256] = {0};
+char c = 'A';
+
+// These are equivalent:
+hash[c]++;
+hash['A']++;
+hash[65]++; // ASCII value of 'A'
+```
+
+C++ automatically converts `char` to `int` (ASCII value)!
+
+---
+
+### 💡 Tip 10: Global vs Local Declaration
+
+```cpp
+// Global (outside main)
+int hashGlobal[10000000]; // ✅ Works
+
+int main() {
+    // Local (inside main)
+    int hashLocal[10000000]; // ❌ Segmentation Fault
+    
+    // Solution: Use global or reduce size
+}
+```
+
+**When in doubt:** Declare globally!
+
+---
+
+---
+
