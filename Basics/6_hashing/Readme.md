@@ -1319,3 +1319,90 @@ int main() {
 
 ---
 
+## 11. Practice Problems
+
+### 🎯 Beginner Level
+
+#### **Problem 1: Frequency Count**
+Count frequency of each element in array
+
+**Input:**
+```
+[1, 2, 1, 3, 2, 2]
+```
+
+**Output:**
+```
+1 → 2
+2 → 3
+3 → 1
+```
+
+**Solution:**
+```cpp
+unordered_map<int, int> freq;
+for (int x : arr) freq[x]++;
+```
+
+---
+
+#### **Problem 2: First Non-Repeating Character**
+Find first character that appears only once
+
+**Input:**
+```
+"aabbcde"
+```
+
+**Output:**
+```
+c
+```
+
+**Solution:**
+```cpp
+int hash[26] = {0};
+for (char c : s) hash[c - 'a']++;
+
+for (char c : s) {
+    if (hash[c - 'a'] == 1) {
+        cout << c;
+        break;
+    }
+}
+```
+
+---
+
+#### **Problem 3: Check if Two Strings are Anagrams**
+Two strings are anagrams if they have same character frequencies
+
+**Input:**
+```
+s1 = "listen"
+s2 = "silent"
+```
+
+**Output:**
+```
+Yes
+```
+
+**Solution:**
+```cpp
+int hash1[26] = {0}, hash2[26] = {0};
+
+for (char c : s1) hash1[c - 'a']++;
+for (char c : s2) hash2[c - 'a']++;
+
+bool isAnagram = true;
+for (int i = 0; i < 26; i++) {
+    if (hash1[i] != hash2[i]) {
+        isAnagram = false;
+        break;
+    }
+}
+```
+
+---
+
