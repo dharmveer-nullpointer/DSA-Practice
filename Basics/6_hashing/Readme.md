@@ -1406,3 +1406,105 @@ for (int i = 0; i < 26; i++) {
 
 ---
 
+### 🎯 Intermediate Level
+
+#### **Problem 4: Two Sum**
+Find two numbers that add up to target
+
+**Input:**
+```
+arr = [2, 7, 11, 15]
+target = 9
+```
+
+**Output:**
+```
+Indices: 0, 1 (values: 2, 7)
+```
+
+**Solution:**
+```cpp
+unordered_map<int, int> mpp;
+
+for (int i = 0; i < n; i++) {
+    int complement = target - arr[i];
+    
+    if (mpp.find(complement) != mpp.end()) {
+        cout << mpp[complement] << " " << i;
+        return;
+    }
+    
+    mpp[arr[i]] = i;
+}
+```
+
+**Time:** O(N), **Space:** O(N)
+
+---
+
+#### **Problem 5: Longest Substring Without Repeating**
+Find length of longest substring with unique characters
+
+**Input:**
+```
+"abcabcbb"
+```
+
+**Output:**
+```
+3 ("abc")
+```
+
+**Solution:**
+```cpp
+unordered_map<char, int> lastSeen;
+int maxLen = 0, start = 0;
+
+for (int end = 0; end < s.length(); end++) {
+    if (lastSeen.find(s[end]) != lastSeen.end()) {
+        start = max(start, lastSeen[s[end]] + 1);
+    }
+    
+    lastSeen[s[end]] = end;
+    maxLen = max(maxLen, end - start + 1);
+}
+```
+
+---
+
+#### **Problem 6: Highest and Lowest Frequency Element**
+Find elements with max and min frequency
+
+**Input:**
+```
+[1, 2, 2, 3, 3, 3]
+```
+
+**Output:**
+```
+Highest frequency: 3 (appears 3 times)
+Lowest frequency: 1 (appears 1 time)
+```
+
+**Solution:**
+```cpp
+unordered_map<int, int> freq;
+for (int x : arr) freq[x]++;
+
+int maxFreq = 0, minFreq = INT_MAX;
+int maxElem, minElem;
+
+for (auto it : freq) {
+    if (it.second > maxFreq) {
+        maxFreq = it.second;
+        maxElem = it.first;
+    }
+    if (it.second < minFreq) {
+        minFreq = it.second;
+        minElem = it.first;
+    }
+}
+```
+
+---
+
