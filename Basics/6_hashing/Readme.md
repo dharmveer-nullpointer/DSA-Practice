@@ -1581,3 +1581,42 @@ for (int num : s) {
 
 ---
 
+## 📝 Quick Reference Cheat Sheet
+
+### Array Hashing
+```cpp
+int hash[SIZE] = {0};
+for (int x : arr) hash[x]++;
+cout << hash[query];
+```
+
+### Character Hashing (Lowercase)
+```cpp
+int hash[26] = {0};
+for (char c : s) hash[c - 'a']++;
+cout << hash[query - 'a'];
+```
+
+### Character Hashing (All)
+```cpp
+int hash[256] = {0};
+for (char c : s) hash[c]++;
+cout << hash[query];
+```
+
+### Map
+```cpp
+map<int, int> mpp;
+for (int x : arr) mpp[x]++;
+cout << mpp[query];
+```
+
+### Unordered Map
+```cpp
+unordered_map<int, int> mpp;
+for (int x : arr) mpp[x]++;
+cout << mpp[query];
+```
+
+---
+
