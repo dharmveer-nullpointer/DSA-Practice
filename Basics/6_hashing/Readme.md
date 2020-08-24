@@ -1508,3 +1508,76 @@ for (auto it : freq) {
 
 ---
 
+### 🎯 Advanced Level
+
+#### **Problem 7: Subarray Sum Equals K**
+Count subarrays with sum equal to K
+
+**Input:**
+```
+arr = [1, 2, 3]
+K = 3
+```
+
+**Output:**
+```
+2 (subarrays: [3], [1, 2])
+```
+
+**Solution:**
+```cpp
+unordered_map<int, int> prefixSum;
+prefixSum[0] = 1; // Empty subarray
+
+int sum = 0, count = 0;
+
+for (int i = 0; i < n; i++) {
+    sum += arr[i];
+    
+    if (prefixSum.find(sum - K) != prefixSum.end()) {
+        count += prefixSum[sum - K];
+    }
+    
+    prefixSum[sum]++;
+}
+```
+
+---
+
+#### **Problem 8: Longest Consecutive Sequence**
+Find length of longest consecutive elements
+
+**Input:**
+```
+[100, 4, 200, 1, 3, 2]
+```
+
+**Output:**
+```
+4 (sequence: 1, 2, 3, 4)
+```
+
+**Solution:**
+```cpp
+unordered_set<int> s(arr.begin(), arr.end());
+int maxLen = 0;
+
+for (int num : s) {
+    if (s.find(num - 1) == s.end()) { // Start of sequence
+        int currNum = num;
+        int currLen = 1;
+        
+        while (s.find(currNum + 1) != s.end()) {
+            currNum++;
+            currLen++;
+        }
+        
+        maxLen = max(maxLen, currLen);
+    }
+}
+```
+
+---
+
+---
+
