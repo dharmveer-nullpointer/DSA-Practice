@@ -1620,3 +1620,130 @@ cout << mpp[query];
 
 ---
 
+## 🎓 Key Formulas
+
+### Character Mapping
+```
+Lowercase: index = char - 'a'  (a=0, b=1, ..., z=25)
+Uppercase: index = char - 'A'  (A=0, B=1, ..., Z=25)
+ASCII: index = char            (any character)
+```
+
+### Hash Function (Division Method)
+```
+index = key % table_size
+```
+
+### Time Complexity Rules
+```
+Brute Force: O(Q × N)
+Array Hash: O(N + Q)
+Map: O(N log N + Q log N)
+Unordered Map: O(N + Q) average
+```
+
+---
+
+## 🏆 Decision Making Flowchart
+
+```
+START
+  ↓
+Numbers ≤ 10⁶?
+  ├─ YES → Use local array hash
+  └─ NO → Numbers ≤ 10⁷?
+      ├─ YES → Use global array hash
+      └─ NO → Need sorted output?
+          ├─ YES → Use map
+          └─ NO → Use unordered_map
+                  ↓
+            Getting TLE?
+                  ├─ YES → Switch to map
+                  └─ NO → Continue
+```
+
+---
+
+## 📚 Important Concepts Summary
+
+### ✅ What is Hashing?
+Pre-storing frequencies to enable O(1) queries
+
+### ✅ Why Use Hashing?
+Convert O(Q × N) brute force to O(N + Q)
+
+### ✅ Array Hashing Limits
+- Local: 10⁶ (int), 10⁷ (bool)
+- Global: 10⁷ (int), 10⁸ (bool)
+
+### ✅ Character Hashing
+- Lowercase only: `char - 'a'` → 26 slots
+- All characters: ASCII value → 256 slots
+
+### ✅ Maps
+- `map`: Sorted, O(log N)
+- `unordered_map`: Unsorted, O(1) average
+
+### ✅ Collisions
+- Handled by chaining (linked lists)
+- Worst case: O(N) when all keys collide
+
+### ✅ Strategy
+1. Try array if range allows
+2. Use unordered_map for speed
+3. Switch to map if TLE
+
+---
+
+## 🎬 Final Notes
+
+### Remember:
+- **Hashing = Pre-store + Fetch**
+- **Array for small ranges** (≤ 10⁷)
+- **Maps for large ranges** (> 10⁷)
+- **Unordered map first**, map if TLE
+- **Watch memory limits** (local vs global)
+- **Character hashing needs care** (lowercase vs all)
+
+### Common Mistakes to Avoid:
+❌ Using array for numbers > 10⁷  
+❌ Using `char - 'a'` for uppercase  
+❌ Forgetting to initialize arrays to 0  
+❌ Using map when unordered_map suffices  
+❌ Declaring huge arrays inside main()  
+
+### Homework (from Video):
+1. Find element with **highest frequency**
+2. Find element with **lowest frequency**
+3. Practice character hashing problems
+4. Implement custom hash functions
+
+---
+
+## 📖 Additional Resources
+
+- **Video:** [Striver's Hashing](https://youtu.be/KEs5UyBJ39g)
+- **Practice:** LeetCode, CodeForces, GeeksforGeeks
+- **Topics to Learn Next:**
+  - Sets and Multisets
+  - Hash Functions (custom)
+  - Perfect Hashing
+  - Bloom Filters
+
+---
+
+## ✨ Last Words
+
+> "Hashing is not just a technique, it's a mindset.  
+> Think: Can I pre-compute this?  
+> If yes, use hashing!" - Striver
+
+**Good luck with your DSA journey! 🚀**
+
+---
+
+**Created on:** February 9, 2026  
+**Last Updated:** February 9, 2026  
+**Status:** Complete ✅
+
+---
