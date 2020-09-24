@@ -35,3 +35,37 @@ void mergeArray(vector<int> &arr, int low, int mid, int high)
         arr[i] = temp[i - low];
     }
 }
+void merge_sort(vector<int> &arr, int low, int high)
+{
+    if (low >= high) return;
+    int mid = (low + high)/ 2;
+    merge_sort(arr, low, mid);
+    merge_sort(arr, mid + 1, high);
+    mergeArray(arr, low, mid, high);
+}
+ 
+int main()
+{
+    int t;
+    cin >> t;
+
+    while (t--)
+    {
+        int n;
+        cin >> n;
+        vector<int> arr(n);
+        for (int i = 0; i < n; i++)
+        {
+            cin >> arr[i];
+        }
+        merge_sort(arr, 0, n-1);
+
+        for (int i = 0; i < n; i++)
+        {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
