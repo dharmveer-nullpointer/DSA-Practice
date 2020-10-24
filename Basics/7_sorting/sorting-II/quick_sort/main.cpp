@@ -26,3 +26,38 @@ int parti(vector<int> &arr, int low, int high)
     return j;
 }
 
+void quick_sort(vector<int> &arr, int low, int high)
+{
+    if (low < high)
+    {
+        int partition = parti(arr, low, high);
+        quick_sort(arr, low, partition - 1);
+        quick_sort(arr,partition + 1, high);
+    }
+}
+
+int main()
+{
+    int t;
+    cin >> t;
+
+    while (t--)
+    {
+        int n;
+        cin >> n;
+        vector<int> arr(n);
+        for (int i = 0; i < n; i++)
+        {
+            cin >> arr[i];
+        }
+        quick_sort(arr, 0, n - 1);
+
+        for (int i = 0; i < n; i++)
+        {
+            cout << arr[i] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
