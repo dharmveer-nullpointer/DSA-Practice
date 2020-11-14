@@ -17,3 +17,19 @@ int secondLargestBruteForce(vector<int>& nums)
     }
     return secondLargest;
 }
+//better
+int secondLargest(vector<int>& nums) {
+    int largest = INT_MIN;
+    int secondLargest = INT_MIN;
+    for (int i = 0; i < n; i++) {
+        if (nums[i] > largest ) {
+            largest = nums[i];
+        }
+    }
+    for (int i = 0; i < n; i++) {
+        if (nums[i] > secondLargest && nums[i] < largest) {
+            secondLargest = nums[i];
+        }
+    }
+    return secondLargest;
+}
