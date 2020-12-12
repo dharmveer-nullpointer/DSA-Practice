@@ -22,3 +22,17 @@ void rotateByKPlaces(vector<int>& nums) {
     }
 
 }
+//optimal
+void rotateByKPlaces(vector<int>& nums, int n) {
+    int k = 3;
+    k %= n;
+    
+    reverse(nums.begin(), nums.begin()+k);
+    reverse(nums.begin()+k, nums.begin()+n);
+    reverse(nums.begin(), nums.begin()+n);
+}
+
+int main() {
+    
+    return 0;
+}
