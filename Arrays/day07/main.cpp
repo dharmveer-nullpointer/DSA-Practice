@@ -46,3 +46,33 @@ void moveZero(vector<int> &nums)
     }
 }
 
+// mine approch at first
+void moveZero(vector<int> &nums)
+{
+    vector<int> temp;
+    int count = 0;
+
+    for (int i = 0; i < n - 1; i++)
+    {
+        if (nums[i] == 0 && nums[i + 1] != 0)
+        {
+            swap(nums[i], nums[i + 1]);
+        }
+        else if (nums[i] == 0 && nums[i + 1] == 0)
+        {
+            for (int j = i + 2; j < n; j++)
+            {
+                if (nums[j] != 0)
+                {
+                    swap(nums[j], nums[i]);
+                    break;
+                }
+            }
+        }
+    }
+}
+
+int main() {
+    
+    return 0;
+}
