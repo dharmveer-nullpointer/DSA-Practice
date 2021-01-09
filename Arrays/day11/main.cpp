@@ -14,3 +14,15 @@ int missing(vector<int>& nums, int n) {
     }
     return -1;  
 }
+//better 
+int missing(vector<int>& nums, int n) {
+    vector<int> hashArr(n+1);
+    for (int i = 0; i < n; i++) {
+        hashArr[nums[i]] = 1;
+    } 
+    for (int i = 0; i < n+1; i++) {
+        if (hashArr[i] == 0) return i;
+    }
+    return -1;
+}
+
