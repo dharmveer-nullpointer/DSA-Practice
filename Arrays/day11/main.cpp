@@ -26,3 +26,13 @@ int missing(vector<int>& nums, int n) {
     return -1;
 }
 
+//optimal using sum
+int missing(vector<int>& nums, int n) {
+    int sum = n*(n+1)/2;
+    int rSum = 0;
+    for (int i = 0; i < n; i++) {
+        rSum += nums[i];
+    } 
+    return sum - rSum;
+}
+
