@@ -27,3 +27,15 @@ int singleNumber(vector<int>& nums, int n){
     }
     return -1;
 }
+//optimal
+int singleNumber(vector<int>& nums, int n){
+    int number = 0;
+    for ( int i = 0; i < n; i++) {
+        number ^= nums[i];
+    }
+    return number;
+}
+int main() {
+    
+    return 0;
+}
