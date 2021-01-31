@@ -24,3 +24,22 @@ int longestSubarray(vector<int> &nums, int n)
     }
     return maxLen;
 }
+// brute 2
+int longestSubarray(vector<int> &nums, int n)
+{
+    int target = 15;
+    int maxLen = 0;
+    for (int i = 0; i < n; i++)
+    {
+        int sum = 0;
+        for (int j = i; j < n; j++)
+        {
+            sum += nums[j];
+            if (sum == target)
+            {
+                maxLen = max(maxLen, j - i + 1);
+            }
+        }
+    }
+    return maxLen;
+}
