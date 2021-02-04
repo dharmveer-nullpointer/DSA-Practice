@@ -112,3 +112,40 @@ int longestSubarray(vector<int> &nums, int n) {
 }
 
 
+// approch at first 
+void longestSubarray(vector<int> &nums, int n)
+{
+    int k = 15;
+    vector<int> subArray;
+    int maxLen = 0;
+    for (int i = 0; i < n; i++)
+    {
+        int sum = 0;
+        int end = 0;
+        for (int j = i; j < n; j++)
+        {
+            sum += nums[j];
+            if (sum == k)
+            {
+                end = j;
+                break;
+            }
+        }
+        if (end != 0 && end-i+1 > maxLen) {
+            maxLen = end-i+1;
+            subArray.clear(); 
+            for (int k = i; k <= end; k++) {
+                subArray.push_back(nums[k]);
+            }
+        }
+    }
+    for (auto it : subArray) {
+        cout << it << " ";
+    }
+    cout << endl;
+
+}
+int main() {
+    
+    return 0;
+}
