@@ -13,3 +13,22 @@ vector<int> twoSum(vector<int>& nums, int n) {
     }
     return {};
 }
+//better
+vector<int> twoSum(vector<int>& nums, int n) {
+    int target = 14;
+    map<int, int> mp;
+    for (int i = 0; i < n; i++) {
+       int rem = target - nums[i];
+       if (mp.find(rem) != mp.end()) {
+        return {mp[rem],i};
+       }
+       if (mp.find(rem) == mp.end()) {
+        mp[nums[i]] = i;
+       }
+    }
+    return {};
+}
+int main() {
+    
+    return 0;
+}
