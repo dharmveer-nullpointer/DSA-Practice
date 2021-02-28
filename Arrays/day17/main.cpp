@@ -25,3 +25,29 @@ int majorityElement(vector<int>& nums, int n) {
     }
     return -1; 
 }
+//optimal
+int majorityElement(vector<int>& nums, int n) {
+    int count = 0;
+    int ele;
+    for (int i = 0; i < n; i++) {
+        if (count == 0) {
+            count++;
+            ele = nums[i];
+        } else if (nums[i] == ele) {
+            count++;
+        } else {
+            count--;
+        }
+    }
+    count = 0;
+    for (int i = 0; i < n; i++) {
+        if (nums[i] == ele) count++;
+    }
+    if (count > n/2) return ele;
+
+    return -1;
+}
+int main() {
+    
+    return 0;
+}
