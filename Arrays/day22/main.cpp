@@ -21,3 +21,21 @@ void printLeader(vector<int> &nums) {
   }
 }
 
+void printLeader(vector<int> &nums)
+{
+  vector<int> leaders;
+  int n = nums.size();
+  int maxi = 0; 
+  for (int i = n -1 ; i >= 0; i--) {
+    if (nums[i] > maxi) {
+      leaders.push_back(nums[i]);
+    }
+    maxi = max(maxi, nums[i]);
+  }
+ 
+}
+int main() {
+  vector<int> nums = {1, 2, 5, 3, 1, 2};
+  printLeader(nums);
+  return 0;
+}
