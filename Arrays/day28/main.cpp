@@ -12,3 +12,12 @@ int ncr(int row, int col)
     return res;
 }
 
+// type II - to print the nth row
+void nthRow(int n)
+{
+    for (int col = 1; col <= n; col++)
+    {
+        cout << ncr(n - 1, col - 1) << " ";
+    }
+}
+
