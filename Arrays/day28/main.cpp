@@ -35,3 +35,16 @@ void nthRow(int n)
     }
 }
 
+// type III - to print the full pascal's triangle
+void pascalTriangle(int n)
+{
+    for (int row = 1; row < n; row++)
+    {
+        for (int col = 1; col <= row; col++)
+        {
+            cout << (ncr(row - 1, col - 1)) << " ";
+        }
+        cout << endl;
+    }
+}
+
