@@ -21,3 +21,17 @@ void nthRow(int n)
     }
 }
 
+// optimal version
+void nthRow(int n)
+{
+    int ans = 1;
+    cout << ans << " ";
+
+    for (int i = 1; i < n; i++)
+    {
+        ans *= n - i;
+        ans /= i;
+        cout << ans << " ";
+    }
+}
+
