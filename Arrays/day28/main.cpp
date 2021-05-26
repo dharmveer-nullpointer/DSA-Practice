@@ -48,3 +48,28 @@ void pascalTriangle(int n)
     }
 }
 
+// opyimal version
+void pascalTriangle(int n)
+{
+    for (int row = 1; row < n; row++)
+    {
+        nthRow(row);
+        cout << endl;
+    }
+}
+
+int main()
+{
+    // type I - to print a specific element
+    int row = 10;
+    int col = 3;
+    cout << ncr(row - 1, col - 1) << endl;
+
+    // type II
+    int n = 5;
+    nthRow(n);
+
+    // type III
+    int n = 5;
+    pascalTriangle(n);
+}
