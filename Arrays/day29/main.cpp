@@ -27,3 +27,25 @@ void majortityElement(vector<int> & nums)
     cout << endl;
 }
 
+// better - hashing
+
+void majortityElement(vector<int> &nums)
+{
+    vector<int> ans;
+    int n = nums.size();
+    map<int, int> mpp;
+
+    for (int i = 0; i < n; i++)
+    {
+        mpp[nums[i]]++;
+        if (mpp[nums[i]] == ((n/3) + 1)) {
+            ans.push_back(nums[i]);
+        }
+    }
+    for (auto it : ans)
+    {
+        cout << it << " ";
+    }
+    cout << endl;
+}
+
