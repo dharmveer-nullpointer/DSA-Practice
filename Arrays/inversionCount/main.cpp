@@ -60,3 +60,16 @@ int mergeSort(vector<int>& arr, int low, int high)
     count += merge(arr, low, mid, high);
     return count;
 }
+int numberOfInversions(vector<int>& arr)
+{
+    int n = arr.size();
+    int count = mergeSort(arr, 0, n - 1);
+    return count;
+}
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(NULL);
+    vector<int> arr = { 2, 3, 7, 1, 3, 5 };
+    cout << numberOfInversions(arr);
+    return 0;
+}
